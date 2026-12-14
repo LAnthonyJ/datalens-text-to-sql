@@ -1,0 +1,178 @@
+{
+  "confirm-b-base-128": {
+    "rows": 480,
+    "ordered_answer_sha256": "694e89052bb48d0dd193f1fc7508254c2bb2a6f32bb6fc323f68d53cdfa10864",
+    "manifest": {
+      "inputs": "44a8d2ada40709b9c1ac83674b3a5dcf5abf4330a68f6fe2031d3576de6d543a",
+      "weight": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+      "source": "1e0a954d06934f083cca2d2564886a244bc7ea6b014538d6e589cab592119185",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "template": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "device": "cuda",
+      "batch": 16,
+      "dtype": "torch.bfloat16",
+      "transformers": "5.9.0",
+      "torch": "2.7.1+cu118",
+      "prompt": "You teach statistics and help with data analysis. Reply in the user's language. Explain concepts in plain language. Give code when requested. Ask for missing information before interpreting unseen data. Only report results supported by the conversation.",
+      "max_new_tokens": 128,
+      "context_budget": 4096,
+      "do_sample": false
+    },
+    "prefix_matches": 480,
+    "identical_answers": 0
+  },
+  "confirm-b-base-512": {
+    "rows": 480,
+    "ordered_answer_sha256": "9caa8f4325f387c6ed93a0d6716b4a479d0e3ff5284d2daac7369d0c0b27946c",
+    "manifest": {
+      "inputs": "44a8d2ada40709b9c1ac83674b3a5dcf5abf4330a68f6fe2031d3576de6d543a",
+      "weight": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+      "source": "b61979d1ed653cb0cecdddf0f967c76df1018b748b13e3a93f8418536291a722",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "template": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "device": "cuda",
+      "batch": 16,
+      "dtype": "torch.bfloat16",
+      "transformers": "5.9.0",
+      "torch": "2.7.1+cu118",
+      "prompt": "You teach statistics and help with data analysis. Reply in the user's language. Explain concepts in plain language. Give code when requested. Ask for missing information before interpreting unseen data. Only report results supported by the conversation.",
+      "max_new_tokens": 512,
+      "context_budget": 4096,
+      "do_sample": false
+    }
+  },
+  "confirm-b-lora-128": {
+    "rows": 480,
+    "ordered_answer_sha256": "9d09e43b7121ebe940c9739f5ca217136c4e3688f69d4fb3d116365a70ba7570",
+    "manifest": {
+      "inputs": "44a8d2ada40709b9c1ac83674b3a5dcf5abf4330a68f6fe2031d3576de6d543a",
+      "weight": "42eb9a799888a582eae0c2135026e2f4eaf6e8ae89471ec2d12dab9f3c2ecef7",
+      "source": "1e0a954d06934f083cca2d2564886a244bc7ea6b014538d6e589cab592119185",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "template": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "device": "cuda",
+      "batch": 16,
+      "dtype": "torch.bfloat16",
+      "transformers": "5.9.0",
+      "torch": "2.7.1+cu118",
+      "prompt": "You teach statistics and help with data analysis. Reply in the user's language. Explain concepts in plain language. Give code when requested. Ask for missing information before interpreting unseen data. Only report results supported by the conversation.",
+      "max_new_tokens": 128,
+      "context_budget": 4096,
+      "do_sample": false
+    },
+    "prefix_matches": 480,
+    "identical_answers": 480
+  },
+  "confirm-b-lora-512": {
+    "rows": 480,
+    "ordered_answer_sha256": "9d09e43b7121ebe940c9739f5ca217136c4e3688f69d4fb3d116365a70ba7570",
+    "manifest": {
+      "inputs": "44a8d2ada40709b9c1ac83674b3a5dcf5abf4330a68f6fe2031d3576de6d543a",
+      "weight": "42eb9a799888a582eae0c2135026e2f4eaf6e8ae89471ec2d12dab9f3c2ecef7",
+      "source": "b61979d1ed653cb0cecdddf0f967c76df1018b748b13e3a93f8418536291a722",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "template": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "device": "cuda",
+      "batch": 16,
+      "dtype": "torch.bfloat16",
+      "transformers": "5.9.0",
+      "torch": "2.7.1+cu118",
+      "prompt": "You teach statistics and help with data analysis. Reply in the user's language. Explain concepts in plain language. Give code when requested. Ask for missing information before interpreting unseen data. Only report results supported by the conversation.",
+      "max_new_tokens": 512,
+      "context_budget": 4096,
+      "do_sample": false
+    }
+  },
+  "spider-base-128": {
+    "rows": 1034,
+    "ordered_answer_sha256": "71814817b1a8aeaec05cc4b7926e4fef0bdde1092d10c9c337eb48ccc6aa4d9a",
+    "manifest": {
+      "inputs": "e05ca254c501fe3ffe89b812e0a98d76e36558878db3ee5a1555b1b896c646b4",
+      "weight": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+      "source": "1e0a954d06934f083cca2d2564886a244bc7ea6b014538d6e589cab592119185",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "template": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "device": "cuda",
+      "batch": 16,
+      "dtype": "torch.bfloat16",
+      "transformers": "5.9.0",
+      "torch": "2.7.1+cu118",
+      "prompt": "You teach statistics and help with data analysis. Reply in the user's language. Explain concepts in plain language. Give code when requested. Ask for missing information before interpreting unseen data. Only report results supported by the conversation.",
+      "max_new_tokens": 128,
+      "context_budget": 4096,
+      "do_sample": false
+    },
+    "prefix_matches": 1034,
+    "identical_answers": 4
+  },
+  "spider-base-512": {
+    "rows": 1034,
+    "ordered_answer_sha256": "f4fd09e769aeaae52307b02e3c58bc6ccc6c1b1343adf221c1b77880b14045d5",
+    "manifest": {
+      "inputs": "e05ca254c501fe3ffe89b812e0a98d76e36558878db3ee5a1555b1b896c646b4",
+      "weight": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+      "source": "b61979d1ed653cb0cecdddf0f967c76df1018b748b13e3a93f8418536291a722",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "template": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "device": "cuda",
+      "batch": 16,
+      "dtype": "torch.bfloat16",
+      "transformers": "5.9.0",
+      "torch": "2.7.1+cu118",
+      "prompt": "You teach statistics and help with data analysis. Reply in the user's language. Explain concepts in plain language. Give code when requested. Ask for missing information before interpreting unseen data. Only report results supported by the conversation.",
+      "max_new_tokens": 512,
+      "context_budget": 4096,
+      "do_sample": false
+    }
+  },
+  "spider-lora-128": {
+    "rows": 1034,
+    "ordered_answer_sha256": "40359b34623f9e0c7f86c229f4bd3a569bd24ddeeb15c212c1d2ee5bca7ed80c",
+    "manifest": {
+      "inputs": "e05ca254c501fe3ffe89b812e0a98d76e36558878db3ee5a1555b1b896c646b4",
+      "weight": "42eb9a799888a582eae0c2135026e2f4eaf6e8ae89471ec2d12dab9f3c2ecef7",
+      "source": "1e0a954d06934f083cca2d2564886a244bc7ea6b014538d6e589cab592119185",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "template": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "device": "cuda",
+      "batch": 16,
+      "dtype": "torch.bfloat16",
+      "transformers": "5.9.0",
+      "torch": "2.7.1+cu118",
+      "prompt": "You teach statistics and help with data analysis. Reply in the user's language. Explain concepts in plain language. Give code when requested. Ask for missing information before interpreting unseen data. Only report results supported by the conversation.",
+      "max_new_tokens": 128,
+      "context_budget": 4096,
+      "do_sample": false
+    },
+    "prefix_matches": 1034,
+    "identical_answers": 1033
+  },
+  "spider-lora-512": {
+    "rows": 1034,
+    "ordered_answer_sha256": "b0368bdd5c7ad8cfbf5ece151928ccbb4de054230c1015c674fbc63dd2cad98f",
+    "manifest": {
+      "inputs": "e05ca254c501fe3ffe89b812e0a98d76e36558878db3ee5a1555b1b896c646b4",
+      "weight": "42eb9a799888a582eae0c2135026e2f4eaf6e8ae89471ec2d12dab9f3c2ecef7",
+      "source": "b61979d1ed653cb0cecdddf0f967c76df1018b748b13e3a93f8418536291a722",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "template": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "device": "cuda",
+      "batch": 16,
+      "dtype": "torch.bfloat16",
+      "transformers": "5.9.0",
+      "torch": "2.7.1+cu118",
+      "prompt": "You teach statistics and help with data analysis. Reply in the user's language. Explain concepts in plain language. Give code when requested. Ask for missing information before interpreting unseen data. Only report results supported by the conversation.",
+      "max_new_tokens": 512,
+      "context_budget": 4096,
+      "do_sample": false
+    }
+  }
+}

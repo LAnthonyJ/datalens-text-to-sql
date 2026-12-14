@@ -1,0 +1,5 @@
+# Preserve the exact encoder and run receipts across Windows and Unix.
+join_study.py -text whitespace=cr-at-eol
+*.tsv text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf

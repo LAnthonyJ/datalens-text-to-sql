@@ -1,0 +1,28 @@
+{
+  "settings": {
+    "seed": 35,
+    "rank": 8,
+    "alpha": 16,
+    "learning_rate": 0.00015,
+    "epochs": 2,
+    "batch": 2,
+    "accumulation": 4,
+    "output_budget": 128,
+    "modules": [
+      "q_proj",
+      "v_proj",
+      "in_proj_qkv"
+    ]
+  },
+  "weight": "42eb9a799888a582eae0c2135026e2f4eaf6e8ae89471ec2d12dab9f3c2ecef7",
+  "inputs": {
+    "join": "b4fb1b6b594202697450366d09ea2665bd9f6026add2e6d38b2292382ec89367",
+    "ordinary": "e6b3fd8993636190d4af5b89a8c116f0340781c8c58ade7766a2f14221f39c1f",
+    "dev": "f9afeecd988ef81ca2314e02b57d392130bc6aa97c035e36472127c8fd269c46",
+    "test": "b2d60d4301185feddf474b06544ee32265c349f761f899dcfb55cce952154a68"
+  },
+  "script": "3a3ffc5276e0cb112ed606cefaaafa34fa06bc486e5effc7eff2bd839574c619",
+  "torch": "2.7.1+cu118",
+  "transformers": "5.9.0",
+  "smoke": false
+}

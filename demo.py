@@ -1,5 +1,7 @@
 """Offline DataLens Lab demo. Use --check for a real generation before launch."""
 import argparse
+import hashlib
+import json
 import gc
 import logging
 import mmap
@@ -16,6 +18,22 @@ os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
 ROOT = Path(__file__).resolve().parent
 PIN = "checkpoint_2026-05-24_06-08-05.338158"
 SYSTEM = "You are a data analysis assistant. Answer the user's question directly and concisely. For SQL requests return only SQL unless an explanation is requested."
+
+
+FINAL_SHA = "42eb9a799888a582eae0c2135026e2f4eaf6e8ae89471ec2d12dab9f3c2ecef7"
+
+
+def verify_final(base, checkpoint):
+    evidence = ROOT / "evaluation" / "domain" / "results" / "inference-receipts.json"
+    receipt = json.loads(evidence.read_text(encoding="utf8"))["confirm-b-lora"]["manifest"]
+    for file, expected in [(checkpoint / "model.pt", FINAL_SHA),
+                           (base / "tokenizer.json", receipt["tokenizer"]),
+                           (base / "chat_template.jinja", receipt["template"]),
+                           (base / "config.json", receipt["config"])]:
+        with file.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+                raise ValueError(f"Final benchmark file mismatch: {file.name}")
+    return receipt["prompt"]
 
 
 def local_paths(model_dir=None, checkpoint_dir=None, base_only=False):
@@ -112,6 +130,10 @@ class Assistant:
         from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
         base, checkpoint = local_paths(args.model_dir, args.checkpoint_dir, args.base_only)
+        final_mode = getattr(args, "verified_final", False)
+        self.system = verify_final(base, checkpoint) if final_mode else SYSTEM
+        self.version = ("Verified final" if final_mode else "Raw Qwen" if not checkpoint
+                        else "Custom checkpoint" if args.checkpoint_dir else "Original demo")
         self.generation_lock = Lock()
         self.device = args.device
         if self.device == "auto":
@@ -121,7 +143,7 @@ class Assistant:
         dtype = torch.float32 if self.device == "cpu" else (torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16)
         if self.device == "cpu":
             torch.set_num_threads(min(4, torch.get_num_threads()))
-        self.tokenizer = AutoTokenizer.from_pretrained(checkpoint or base, local_files_only=True)
+        self.tokenizer = AutoTokenizer.from_pretrained(base if final_mode else checkpoint or base, local_files_only=True)
         if checkpoint:
             config = AutoConfig.from_pretrained(base, local_files_only=True)
             with init_empty_weights(include_buffers=False):
@@ -148,7 +170,7 @@ class Assistant:
                 content = "".join(part["text"] for part in content if part.get("type") == "text")
             turns.append({"role": item["role"], "content": content})
         while True:
-            messages = [{"role": "system", "content": SYSTEM}, *turns, {"role": "user", "content": message}]
+            messages = [{"role": "system", "content": self.system}, *turns, {"role": "user", "content": message}]
             inputs = self.tokenizer.apply_chat_template(messages, add_generation_prompt=True, enable_thinking=False,
                                                         tokenize=True, return_tensors="pt", return_dict=True)
             if inputs["input_ids"].shape[1] <= 1024:
@@ -226,10 +248,14 @@ def main(argv=None):
     parser.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto")
     parser.add_argument("--cpu-only", dest="device", action="store_const", const="cpu")
     parser.add_argument("--base-only", action="store_true")
+    parser.add_argument("--verified-final", action="store_true",
+                        help="Verify the final benchmark checkpoint and use its original system prompt.")
     parser.add_argument("--port", "--server-port", type=int, default=7860)
     parser.add_argument("--server-name", choices=["localhost", "127.0.0.1"], default="127.0.0.1")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
+    if args.verified_final and (args.base_only or not args.checkpoint_dir):
+        parser.error("--verified-final requires --checkpoint-dir and cannot use --base-only")
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     if not args.check:

@@ -1,12 +1,36 @@
 # DataLens Text-to-SQL
 
-[![DataLens Lab cover: a glass lens brings scattered data points into focus.](docs/media/datalens-lens.png)](#inside-the-demo)
+DataLens helps people who do not write SQL ask questions in English. I fine-tuned Qwen3.5-0.8B to generate SQLite queries and tested the returned rows against reference answers. A query can run successfully and still answer the wrong question.
 
-DataLens Lab fine-tunes Qwen3.5-0.8B to turn English questions into SQLite queries. The project includes a Ray Train pipeline built on 2,000 selected DataMind-12K conversations, a local Gradio demo and paired execution tests against the raw model.
+[Run one example](#a-question-a-query-and-a-result) · [Compare checkpoints](#checkpoint-comparison) · [Investigate JOIN failures](evaluation/extension/JOIN.md) · [Run the app](#run-the-demo-on-windows)
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/datalens-still.svg"><img src="docs/media/datalens.svg" width="100%" alt="An English question becomes a SQLite count of mills built in 2024. The first fixture has two matches."></picture>
+
+## A question, a query and a result
+
+**How many mills were built in 2024?** The question uses the `built_year` integer field in the `mill` table. The original answer changed 2024 to 2025. The final checkpoint preserved the year.
+
+```sql
+SELECT COUNT(*) FROM mill WHERE built_year=2024;
+```
+
+| Synthetic data | First fixture | Add one matching record | Add another match |
+|---|---:|---:|---:|
+| Count | 2 | 3 | 4 |
+
+Run `python evaluation/extension/example.py` to execute the saved model answer on all three SQLite fixtures, with no model downloads. [Full prompt and recorded answers](evaluation/domain/results/confirm-b-answers.jsonl#L17) · [Replay code](evaluation/extension/example.py)
+
+## My contributions
+
+I built the data selection and training pipeline, a local Gradio demo and an execution-based comparison. To understand why some multi-table results got worse, I audited all 17 changed JOIN outcomes and trained two additional adapters under matched update budgets.
 
 [Watch the walkthrough (8:53)](12311701_张航源.mp4) · [Read the experiment report](12311701_张航源.pdf) · [Open the training notebook](raytrain.ipynb) · [Run the demo](#run-the-demo-on-windows)
 
 ## Checkpoint comparison
+
+**Matched length study.** At 512 tokens the final checkpoint passed **85/480** business questions versus 38 for raw Qwen. On Spider dev, it passed **208/1,034** versus 66. Additional training on JOIN examples helped a narrow synthetic test but hurt single-table queries, so the JOIN adapter remains experimental. [Full study and reproducible tables](evaluation/extension/README.md)
+
+### Original benchmark · batches of four
 
 **With the same 128-token answer budget, DataLens returned the correct result on 88 of 480 business SQL questions. Raw Qwen answered 29 correctly.** Each generated query had to return the expected rows on three different SQLite fixtures. The same two checkpoints also ran on the full Spider 1.0 development set.
 
@@ -21,13 +45,13 @@ Filtering rows and applying date conditions showed the largest gains among the s
 
 ![Correct queries out of 80 per task. On row filters, raw Qwen passed 8 and DataLens passed 44. On date conditions, raw Qwen passed 0 and DataLens passed 27.](docs/media/sql-task-gains.png)
 
-For example, one question asked how many mills had a `built_year` of 2024. Raw Qwen changed the year to 2025 and asked for the data file. DataLens used the requested year and returned a query that passed on all three fixtures. [Both recorded answers](evaluation/domain/results/confirm-b-answers.jsonl#L17)
+### Where tuning hurt
 
-```sql
-SELECT COUNT(*) FROM mill WHERE built_year=2024;
-```
+On the original 80 JOIN questions, raw Qwen passed **15** and the final checkpoint **6**. Twelve of the 13 regressions returned one field when two were requested. I tested whether a JOIN-focused continuation could help, using independent synthetic databases. It improved multi-table results and sharply reduced single-table performance.
 
-Short answers matter under a token limit. When both models were given **512 tokens** on the same 100-question Spider sample, DataLens still passed **22/100** and raw Qwen passed **9/100**. The comparison measures the combined effect of both English fine-tuning stages. The Gradio walkthrough below uses the original demo checkpoint. [Full evaluation across all tasks](evaluation/domain/RESULTS.md) · [Reproduce the scores](evaluation/domain/README.md) · [Checkpoint details](evaluation/domain/CHECKPOINTS.md)
+[Review all changed queries](evaluation/extension/JOIN.md) · [Full 128 vs 512 token study](evaluation/extension/README.md) · [Controlled LoRA continuation](evaluation/extension/CONTROL.md)
+
+The checkpoint comparison measures two English training stages together. The Gradio recording used the original demo checkpoint. [All original results](evaluation/domain/RESULTS.md) · [Reproduce the scores](evaluation/domain/README.md) · [Weight provenance](evaluation/domain/CHECKPOINTS.md)
 
 ## Inside the demo
 
@@ -54,6 +78,15 @@ $model = 'D:\models\Qwen3.5-0.8B'
 $checkpoint = 'D:\models\datalens-checkpoint'
 .\run-demo.cmd --model-dir $model --checkpoint-dir $checkpoint --check
 .\run-demo.cmd --model-dir $model --checkpoint-dir $checkpoint
+```
+
+### Use the final evaluated checkpoint
+
+If you have the merged final checkpoint, set `$checkpoint` to its directory and add `--verified-final` to both commands. This mode checks SHA-256 digests for the model, tokenizer, template and configuration before loading the benchmark prompt. The header distinguishes the verified model from base, custom and original demo runs. CPU precision, interactive history and context limits can change individual outputs.
+
+```powershell
+.\run-demo.cmd --model-dir $model --checkpoint-dir $checkpoint --verified-final --check
+.\run-demo.cmd --model-dir $model --checkpoint-dir $checkpoint --verified-final
 ```
 
 The CPU launcher reuses the weight cache on later starts. Pass `--port 7861` if the default port is occupied. For a GPU environment with CUDA-enabled PyTorch and the [demo dependencies](requirements-demo.txt), invoke `demo.py` with `--device cuda` and the same model paths.

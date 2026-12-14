@@ -1,0 +1,96 @@
+{"id": "bakery-match", "answer": "SELECT name,COST FROM batch WHERE bakery_ref=id;", "truncated": false}
+{"id": "bakery-anti", "answer": "SELECT id FROM batch WHERE bakery_ref IS NULL;", "truncated": false}
+{"id": "bakery-zero", "answer": "SELECT COALESCE(SUM(COUNT(*)),0) FROM batch WHERE bakery_ref=id;", "truncated": false}
+{"id": "bakery-nonnull", "answer": "SELECT name FROM batch WHERE bakery_ref IS NOT NULL;", "truncated": false}
+{"id": "bakery-filter", "answer": "SELECT entry_id FROM batch WHERE cost>=5;", "truncated": false}
+{"id": "bakery-count", "answer": "SELECT COUNT(*) FROM batch WHERE bakery_ref IS NOT NULL;", "truncated": false}
+{"id": "farmer-match", "answer": "SELECT p.title,c.units FROM crop p JOIN farmer c ON c.farmer_id=p.owner_id WHERE p.owner_id IS NOT NULL;", "truncated": false}
+{"id": "farmer-anti", "answer": "SELECT farmer.farmerid FROM crop WHERE owner_id IS NOT NULL;", "truncated": false}
+{"id": "farmer-zero", "answer": "SELECT farmer_id, COUNT(c.crop_id) FROM crop WHERE owner_id=farmer.id GROUP BY farmer.id HAVING COUNT(c.cropId)>0;", "truncated": false}
+{"id": "farmer-nonnull", "answer": "SELECT farmer.title,crop.units FROM crop WHERE crop.owner_id=farmer.farmer_id;", "truncated": false}
+{"id": "farmer-filter", "answer": "SELECT entry_id FROM crop WHERE units>=5;", "truncated": false}
+{"id": "farmer-count", "answer": "SELECT COUNT(*) FROM crop WHERE owner_id IS NOT NULL;", "truncated": false}
+{"id": "library-match", "answer": "SELECT p.label,c.amount FROM loan c JOIN library p ON c.parent_code=p.library_no;", "truncated": false}
+{"id": "library-anti", "answer": "SELECT library.library_no FROM loan WHERE parent_code IS NULL;", "truncated": false}
+{"id": "library-zero", "answer": "SELECT library_no, COUNT(*) FROM loan WHERE parent_code=library.no GROUP BY library_no HAVING COUNT(*)>0;", "truncated": false}
+{"id": "library-nonnull", "answer": "SELECT label, amount FROM loan WHERE parent_code IS NOT NULL;", "truncated": false}
+{"id": "library-filter", "answer": "SELECT entry_id FROM loan WHERE amount>=5;", "truncated": false}
+{"id": "library-count", "answer": "SELECT COUNT(*) FROM loan WHERE amount IS NOT NULL;", "truncated": false}
+{"id": "reporter-match", "answer": "SELECT p.name, c.rating FROM article c JOIN reporter p ON c.reporter_key=p.code WHERE c.reporter_key IS NOT NULL;", "truncated": false}
+{"id": "reporter-anti", "answer": "SELECT code FROM article WHERE reporter_key IS NULL;", "truncated": false}
+{"id": "reporter-zero", "answer": "SELECT code,SUM(CASE WHEN reporter_key IS NOT NULL THEN 1 ELSE 0 END) FROM article WHERE reporter_key IS NOTNULL GROUP BY code HAVING COUNT(*)>0;", "truncated": false}
+{"id": "reporter-nonnull", "answer": "SELECT name FROM article WHERE reporter_key IS NOT NULL;", "truncated": false}
+{"id": "reporter-filter", "answer": "SELECT entry_id FROM article WHERE rating>=5;", "truncated": false}
+{"id": "reporter-count", "answer": "SELECT COUNT(*) FROM article WHERE reporter_key IS NOT NULL;", "truncated": false}
+{"id": "orchard-match", "answer": "SELECT title, fee FROM inspection WHERE orchard_ref IS NOT NULL;", "truncated": false}
+{"id": "orchard-anti", "answer": "SELECT id FROM orchard WHERE orchard_ref IS NULL;", "truncated": false}
+{"id": "orchard-zero", "answer": "SELECT COALESCE(SUM(1),0) FROM inspection WHERE orchard_ref= orchard.id;", "truncated": false}
+{"id": "orchard-nonnull", "answer": "SELECT orchard.title, inspection.fee FROM inspection WHERE orchard_ref IS NOT NULL;", "truncated": false}
+{"id": "orchard-filter", "answer": "SELECT entry_id FROM inspection WHERE fee>=5;", "truncated": false}
+{"id": "orchard-count", "answer": "SELECT COUNT(*) FROM inspection WHERE orchard_ref IS NOT NULL;", "truncated": false}
+{"id": "studio-match", "answer": "SELECT p.label,c.cost FROM recording p JOIN studio c ON c.studio_id=p.owner_id WHERE c.studio_id IS NOT NULL;", "truncated": false}
+{"id": "studio-anti", "answer": "SELECT studio.studio_id FROM recording WHERE owner_id IS NULL;", "truncated": false}
+{"id": "studio-zero", "answer": "SELECT studio_id, COUNT(*) FROM recording WHERE owner_id=studio.id GROUP BY studio_id HAVING COUNT(*)>0;", "truncated": false}
+{"id": "studio-nonnull", "answer": "SELECT label,cost FROM recording WHERE owner_id IS NOT NULL;", "truncated": false}
+{"id": "studio-filter", "answer": "SELECT entry_id FROM recording WHERE cost>=5;", "truncated": false}
+{"id": "studio-count", "answer": "SELECT COUNT(*) FROM recording WHERE cost IS NOT NULL;", "truncated": false}
+{"id": "museum-match", "answer": "SELECT name, units FROM tour WHERE parent_code=(SELECT museum_no FROM museum);", "truncated": false}
+{"id": "museum-anti", "answer": "SELECT museum.museum_no FROM tour WHERE parent_code IS NULL;", "truncated": false}
+{"id": "museum-zero", "answer": "SELECT museum_no, COUNT(*) FROM tour WHERE parent_code=museum.no GROUP BY museum_no HAVING COUNT(*)>0;", "truncated": false}
+{"id": "museum-nonnull", "answer": "SELECT name FROM museum WHERE parent_code IS NOT NULL;", "truncated": false}
+{"id": "museum-filter", "answer": "SELECT entry_id FROM tour WHERE units>=5;", "truncated": false}
+{"id": "museum-count", "answer": "SELECT COUNT(*) FROM tour WHERE parent_code IS NOT NULL;", "truncated": false}
+{"id": "sailor-match", "answer": "SELECT title, amount FROM voyage WHERE sailor_key=cod;", "truncated": false}
+{"id": "sailor-anti", "answer": "SELECT code FROM voyage WHERE sailor_key IS NULL;", "truncated": false}
+{"id": "sailor-zero", "answer": "SELECT code, COUNT(*) FROM voyage WHERE sailor_key=codename GROUP BY codename HAVING COUNT(*)>0;", "truncated": false}
+{"id": "sailor-nonnull", "answer": "SELECT title FROM sailor WHERE code IS NOT NULL AND voyage.sailor_KEY IS NOT NULL;", "truncated": false}
+{"id": "sailor-filter", "answer": "SELECT entry_id FROM voyage WHERE amount>=5;", "truncated": false}
+{"id": "sailor-count", "answer": "SELECT COUNT(*) FROM voyage WHERE sailor_key IS NOT NULL;", "truncated": false}
+{"id": "college-match", "answer": "SELECT label, rating FROM seminar WHERE college_ref IS NOT NULL;", "truncated": false}
+{"id": "college-anti", "answer": "SELECT id FROM seminar WHERE college_ref IS NULL;", "truncated": false}
+{"id": "college-zero", "answer": "SELECT COALESCE(SUM(CASE WHEN college_ref IS NOT NULL THEN 1 ELSE 0 END),0) FROM seminar WHERE college_ref IS NOTNULL;", "truncated": false}
+{"id": "college-nonnull", "answer": "SELECT label FROM college WHERE id IS NOT NULL AND seminar.college_ref = id;", "truncated": false}
+{"id": "college-filter", "answer": "SELECT entry_id FROM seminar WHERE rating>=5;", "truncated": false}
+{"id": "college-count", "answer": "SELECT COUNT(*) FROM seminar WHERE college_ref IS NOT NULL;", "truncated": false}
+{"id": "host-match", "answer": "SELECT name, fee FROM episode WHERE owner_id IS NOT NULL AND host.host_id IS NOT NULL;", "truncated": false}
+{"id": "host-anti", "answer": "SELECT host.host_id FROM host WHERE owner_id IS NULL;", "truncated": false}
+{"id": "host-zero", "answer": "SELECT host_id, COUNT(*) FROM episode WHERE owner_id=host.host_id GROUP BY host_id HAVING COUNT(*)>0;", "truncated": false}
+{"id": "host-nonnull", "answer": "SELECT name FROM host WHERE host_id IS NOT NULL AND fee IS NOT NULL;", "truncated": false}
+{"id": "host-filter", "answer": "SELECT entry_id FROM episode WHERE fee>=5;", "truncated": false}
+{"id": "host-count", "answer": "SELECT COUNT(*) FROM episode WHERE owner_id IS NOT NULL;", "truncated": false}
+{"id": "pharmacy-match", "answer": "SELECT p.title,cost FROM prescription p JOIN pharmacy c ON p.parent_code=c.pharmacy_no;", "truncated": false}
+{"id": "pharmacy-anti", "answer": "SELECT pharmacy_no FROM prescription WHERE parent_code IS NULL;", "truncated": false}
+{"id": "pharmacy-zero", "answer": "SELECT pharmacy_no, COUNT(*) FROM prescription WHERE parent_code=pharmacy.no GROUP BY pharmacy.no HAVING COUNT(*)>0;", "truncated": false}
+{"id": "pharmacy-nonnull", "answer": "SELECT p.title,c.cost FROM prescription p WHERE c.cost IS NOT NULL;", "truncated": false}
+{"id": "pharmacy-filter", "answer": "SELECT entry_id FROM prescription WHERE cost>=5;", "truncated": false}
+{"id": "pharmacy-count", "answer": "SELECT COUNT(*) FROM prescription WHERE cost IS NOT NULL;", "truncated": false}
+{"id": "station-match", "answer": "SELECT label, units FROM arrival WHERE station_key=(code);", "truncated": false}
+{"id": "station-anti", "answer": "SELECT CODE FROM station WHERE station_key IS NULL;", "truncated": false}
+{"id": "station-zero", "answer": "SELECT code,SUM(units) FROM arrival WHERE station_key=code LIMIT 1;", "truncated": false}
+{"id": "station-nonnull", "answer": "SELECT station.label, arrival.units FROM arrival WHERE arrival.station_key IS NOT NULL;", "truncated": false}
+{"id": "station-filter", "answer": "SELECT entry_id FROM arrival WHERE units>=5;", "truncated": false}
+{"id": "station-count", "answer": "SELECT COUNT(*) FROM arrival WHERE station_key IS NOT NULL;", "truncated": false}
+{"id": "orchestra-match", "answer": "SELECT name, amount FROM rehearsal WHERE orchestra_ref=id;", "truncated": false}
+{"id": "orchestra-anti", "answer": "SELECT id FROM rehearsal WHERE orchestra_ref IS NULL;", "truncated": false}
+{"id": "orchestra-zero", "answer": "SELECT COALESCE(SUM(1),0) FROM rehearsal WHERE orchestra_ref=id;", "truncated": false}
+{"id": "orchestra-nonnull", "answer": "SELECT name FROM orchestra WHERE orchestra_ref IN (SELECT id FROM rehearsal);", "truncated": false}
+{"id": "orchestra-filter", "answer": "SELECT entry_id FROM rehearsal WHERE amount>=5;", "truncated": false}
+{"id": "orchestra-count", "answer": "SELECT COUNT(*) FROM rehearsal WHERE orchestra_ref IS NOT NULL;", "truncated": false}
+{"id": "miner-match", "answer": "SELECT title,SUM(rating) FROM sample WHERE owner_id=miner.id GROUP BY miner.id,cOUNT(*);", "truncated": false}
+{"id": "miner-anti", "answer": "SELECT miner.miner_id FROM miner WHERE owner_id IS NULL;", "truncated": false}
+{"id": "miner-zero", "answer": "SELECT miner_id, COUNT(*) FROM sample WHERE owner_id=miner.miner_id GROUP BY miner_id HAVING COUNT(*)>0;", "truncated": false}
+{"id": "miner-nonnull", "answer": "SELECT miner.title,sample.rating FROM sample WHERE sample.owner_id=miner.miner_id;", "truncated": false}
+{"id": "miner-filter", "answer": "SELECT entry_id FROM sample WHERE rating>=5;", "truncated": false}
+{"id": "miner-count", "answer": "SELECT COUNT(*) FROM sample WHERE owner_id IS NOT NULL;", "truncated": false}
+{"id": "mechanic-match", "answer": "SELECT mechanic.label, fee FROM service JOIN mechanic ON service.parent_code=mechanic.mechanic_no WHERE mechanic.mechanicNo IS NOT NULL;", "truncated": false}
+{"id": "mechanic-anti", "answer": "SELECT mechanic.mechanicno FROM service WHERE parent_code IS NULL;", "truncated": false}
+{"id": "mechanic-zero", "answer": "SELECT mechanic_no, COUNT(*) FROM service WHERE parent_code=mechanic.no GROUP BY mechanic.no HAVING COUNT(*)>0;", "truncated": false}
+{"id": "mechanic-nonnull", "answer": "SELECT mechanic.label, service.fee FROM service JOIN mechanic ON service.parent_code=mechanic.mechanic_no WHERE mechanic.mechanicNo IS NOT NULL;", "truncated": false}
+{"id": "mechanic-filter", "answer": "SELECT entry_id FROM service WHERE fee>=5;", "truncated": false}
+{"id": "mechanic-count", "answer": "SELECT COUNT(*) FROM service WHERE fee IS NOT NULL;", "truncated": false}
+{"id": "park-match", "answer": "SELECT name,COST FROM event WHERE park_key=code;", "truncated": false}
+{"id": "park-anti", "answer": "SELECT code FROM event WHERE park_key IS NULL;", "truncated": false}
+{"id": "park-zero", "answer": "SELECT code, COUNT(*) FROM event WHERE park_key=code LIMIT 1;", "truncated": false}
+{"id": "park-nonnull", "answer": "SELECT park.name FROM event WHERE event.park_key IS NOT NULL;", "truncated": false}
+{"id": "park-filter", "answer": "SELECT entry_id FROM event WHERE cost>=5;", "truncated": false}
+{"id": "park-count", "answer": "SELECT COUNT(*) FROM event WHERE park_key IS NOT NULL;", "truncated": false}

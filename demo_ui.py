@@ -47,7 +47,7 @@ def build_ui(assistant):
             yield final
 
     with gr.Blocks(title="DataLens Lab") as ui:
-        gr.HTML(HEADER, container=False)
+        gr.HTML(HEADER.replace("Local inference", getattr(assistant, "version", "Local inference")), container=False)
         with gr.Column(elem_id="lab-workspace"):
             gr.Markdown("## Analysis workspace", elem_id="lab-heading")
             gr.ChatInterface(

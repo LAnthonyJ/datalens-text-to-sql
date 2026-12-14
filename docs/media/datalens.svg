@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="384" viewBox="0 0 800 384" role="img" aria-labelledby="title desc">
+<title id="title">DataLens Text-to-SQL</title>
+<desc id="desc">The final checkpoint turns a question about mills built in 2024 into a SQLite count. The first synthetic fixture contains two matching records.</desc>
+<style>
+text {font-family:'Segoe UI',Arial,sans-serif;fill:#172F37}
+.tag {font-size:16px;letter-spacing:2px;font-weight:700}
+.mono {font-family:'Cascadia Mono','Consolas','Liberation Mono',monospace;font-size:25px;fill:#FFF9E6}
+.aqua {fill:#88E0C5} .apricot {fill:#FFBE8A}
+@keyframes scan {0%,7%{transform:translateX(0)} 19%,100%{transform:translateX(208px)}}
+@keyframes first {0%,18%{opacity:0;transform:translateY(6px)}26%,94%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes second {0%,30%{opacity:0;transform:translateY(6px)}38%,94%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes third {0%,44%{opacity:0;transform:translateY(6px)}52%,94%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes show {0%,57%{opacity:0;transform:translateY(10px)}66%,94%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes blink {0%,24%,75%,100%{opacity:.18}30%,65%{opacity:1}}
+@media (prefers-reduced-motion:no-preference) {
+.line1{animation:first 8s ease infinite}.line2{animation:second 8s ease infinite}.line3{animation:third 8s ease infinite}
+.result{animation:show 8s ease infinite}.lamp{animation:blink 8s ease infinite}.shine{animation:scan 8s ease infinite}
+}
+</style>
+<rect width="800" height="384" rx="22" fill="#F4F2E9"/>
+<path d="M0 147H800V362Q800 384 778 384H22Q0 384 0 362Z" fill="#13373D"/>
+<g stroke="#1E6862" stroke-width="3" fill="none">
+<circle cx="48" cy="40" r="14"/><path d="M59 51L70 62M41 46V39M48 46V34M55 46V37"/>
+</g>
+<text x="84" y="50" style="font-family:Georgia,serif;font-weight:bold;font-size:32px">DataLens</text>
+<text x="762" y="47" text-anchor="end" class="tag" style="fill:#276C64">TEXT TO SQL</text>
+<text x="36" y="108" style="font-family:Georgia,serif;font-size:32px">How many mills were built in 2024?</text>
+<path d="M38 147v-14l18 14Z" fill="#13373D"/>
+<text x="38" y="186" class="tag aqua">SQLITE</text>
+<circle cx="131" cy="180" r="4" fill="#88E0C5" class="lamp"/>
+<text x="38" y="232" class="mono line1"><tspan class="aqua">SELECT</tspan> COUNT(*)</text>
+<text x="38" y="270" class="mono line2"><tspan class="aqua">FROM</tspan> mill</text>
+<text x="38" y="308" class="mono line3"><tspan class="aqua">WHERE</tspan> built_year = <tspan class="apricot">2024</tspan>;</text>
+<path d="M466 247H514M505 238L514 247 505 256" stroke="#8DAFA9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="548" y="172" width="216" height="154" rx="15" fill="#20464A" stroke="#4F7574"/>
+<text x="656" y="200" text-anchor="middle" class="tag aqua">RESULT</text>
+<g class="result">
+<text x="656" y="271" text-anchor="middle" style="font-size:70px;font-weight:700;font-family:Georgia,serif;fill:#FFF6E0">2</text>
+<text x="656" y="303" text-anchor="middle" style="font-size:21px;fill:#E5F3E8">mills</text>
+</g>
+<path d="M40 336H428" stroke="#37615F" stroke-width="2"/>
+<path d="M40 336H220" class="shine" stroke="#88E0C5" stroke-width="2"/>
+<text x="38" y="365" style="font-size:17px;fill:#C9DFDA">Business SQL   /   Synthetic fixture 1 of 3</text>
+<text x="762" y="365" text-anchor="end" style="font-size:17px;fill:#C9DFDA">Qwen3.5-0.8B</text>
+</svg>
