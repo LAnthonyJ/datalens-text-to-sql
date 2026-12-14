@@ -2,11 +2,13 @@
 
 DataLens helps people who do not write SQL ask questions in English. I fine-tuned Qwen3.5-0.8B to generate SQLite queries and tested the returned rows against reference answers. A query can run successfully and still answer the wrong question.
 
-[Run one example](#a-question-a-query-and-a-result) · [Compare checkpoints](#checkpoint-comparison) · [Investigate JOIN failures](evaluation/extension/JOIN.md) · [Run the app](#run-the-demo-on-windows)
+[Try the interactive replay](https://lanthonyj.github.io/datalens.html) · [Model card](MODEL_CARD.md) · [Run one example](#a-question-a-query-and-a-result) · [Compare checkpoints](#checkpoint-comparison) · [Investigate JOIN failures](evaluation/extension/JOIN.md) · [Run the app](#run-the-demo-on-windows)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/datalens-still.svg"><img src="docs/media/datalens.svg" width="100%" alt="An English question becomes a SQLite count of mills built in 2024. The first fixture has two matches."></picture>
 
 ## A question, a query and a result
+
+[Switch between four recorded answers and three datasets](https://lanthonyj.github.io/datalens.html), including a query that references a missing table. The page shows the original 128-token benchmark. [Recompute the examples in SQLite](evaluation/extension/replay_examples.py).
 
 **How many mills were built in 2024?** The question uses the `built_year` integer field in the `mill` table. The original answer changed 2024 to 2025. The final checkpoint preserved the year.
 
