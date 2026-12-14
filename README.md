@@ -1,8 +1,10 @@
 # DataLens Text-to-SQL
 
+[![Reproduce results](https://github.com/LAnthonyJ/datalens-text-to-sql/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/LAnthonyJ/datalens-text-to-sql/actions/workflows/replay.yml)
+
 DataLens helps people who do not write SQL ask questions in English. I fine-tuned Qwen3.5-0.8B to generate SQLite queries and tested the returned rows against reference answers. A query can run successfully and still answer the wrong question.
 
-[Try the interactive replay](https://lanthonyj.github.io/datalens.html) · [Model card](MODEL_CARD.md) · [Run one example](#a-question-a-query-and-a-result) · [Compare checkpoints](#checkpoint-comparison) · [Investigate JOIN failures](evaluation/extension/JOIN.md) · [Run the app](#run-the-demo-on-windows)
+[Try the interactive replay](https://lanthonyj.github.io/datalens.html) · [Model card](MODEL_CARD.md) · [Run one example](#a-question-a-query-and-a-result) · [Compare checkpoints](#checkpoint-comparison) · [Compare six training schedules](evaluation/extension/MIXED.md) · [Run the app](#run-the-demo-on-windows)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/datalens-still.svg"><img src="docs/media/datalens.svg" width="100%" alt="An English question becomes a SQLite count of mills built in 2024. The first fixture has two matches."></picture>
 
@@ -24,13 +26,17 @@ Run `python evaluation/extension/example.py` to execute the saved model answer o
 
 ## My contributions
 
-I built the data selection and training pipeline, a local Gradio demo and an execution-based comparison. To understand why some multi-table results got worse, I audited all 17 changed JOIN outcomes and trained two additional adapters under matched update budgets.
+I built the data selection and training pipeline, a local Gradio demo and an execution-based comparison. To understand why some multi-table results got worse, I audited all 17 changed JOIN outcomes. After testing two initial adapters, I compared six training schedules across three seeds, holding supervised tokens and update counts fixed.
 
 [Watch the walkthrough (8:53)](12311701_张航源.mp4) · [Read the experiment report](12311701_张航源.pdf) · [Open the training notebook](raytrain.ipynb) · [Run the demo](#run-the-demo-on-windows)
 
 ## Checkpoint comparison
 
-**Matched length study.** At 512 tokens the final checkpoint passed **85/480** business questions versus 38 for raw Qwen. On Spider dev, it passed **208/1,034** versus 66. Additional training on JOIN examples helped a narrow synthetic test but hurt single-table queries, so the JOIN adapter remains experimental. [Full study and reproducible tables](evaluation/extension/README.md)
+**Matched length study.** At 512 tokens the final checkpoint passed **85/480** business questions versus 38 for raw Qwen. On Spider dev, it passed **208/1,034** versus 66. These are the original checkpoints before the JOIN experiments. [Full study and reproducible tables](evaluation/extension/README.md)
+
+**Can we recover JOIN accuracy without losing other skills?** I allocated 25% of supervised answer tokens to JOIN examples in the schedule selected on development data. On 288 new synthetic questions, multi-table accuracy rose from 9.72% to 54.40% and single-table accuracy from 42.36% to 79.86% across three seeds.
+
+In a separate 128-token check with one seed, the selected adapter solved **33/80 business JOIN questions, up from 6**. Losses on other tasks outweighed that gain. Overall business scores fell from 85 to 79 out of 480, and Spider scores from 208 to 186 out of 1,034. I kept the existing demo model. [Inspect the evidence and replay the comparison](evaluation/extension/MIXED.md)
 
 ### Original benchmark · batches of four
 
@@ -49,7 +55,7 @@ Filtering rows and applying date conditions showed the largest gains among the s
 
 ### Where tuning hurt
 
-On the original 80 JOIN questions, raw Qwen passed **15** and the final checkpoint **6**. Twelve of the 13 regressions returned one field when two were requested. I tested whether a JOIN-focused continuation could help, using independent synthetic databases. It improved multi-table results and sharply reduced single-table performance.
+On the original 80 JOIN questions, raw Qwen passed **15** and the final checkpoint **6**. Twelve of the 13 regressions returned one field when two were requested. I tested whether a JOIN-focused continuation could help, using independent synthetic databases. The first JOIN-only adapter improved multi-table results and sharply reduced single-table performance. That trade-off motivated the [mixed training experiment](evaluation/extension/MIXED.md).
 
 [Review all changed queries](evaluation/extension/JOIN.md) · [Full 128 vs 512 token study](evaluation/extension/README.md) · [Controlled LoRA continuation](evaluation/extension/CONTROL.md)
 

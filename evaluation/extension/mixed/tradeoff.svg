@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 566" role="img"><title>Single-table and multi-table execution accuracy</title><rect width="920" height="566" rx="20" fill="#F6F9F7"/><g font-family="Segoe UI,Arial,sans-serif">
+<text x="34" y="47" font-size="27" fill="#182F36" font-weight="700" text-anchor="start">What changes when the training mix shifts?</text>
+<text x="34" y="77" font-size="17" fill="#182F36" font-weight="400" text-anchor="start">24 held-out table pairs  /  144 questions per task type  /  Higher is better</text>
+<path d="M205.0 114.0 L235.0 114.0" stroke="#14675E" stroke-width="8"/>
+<text x="246" y="120" font-size="16" fill="#14675E" font-weight="600" text-anchor="start">Single table</text>
+<path d="M420.0 114.0 L450.0 114.0" stroke="#AB472C" stroke-width="8"/>
+<text x="461" y="120" font-size="16" fill="#AB472C" font-weight="600" text-anchor="start">Multiple tables</text>
+<text x="34" y="176" font-size="17" fill="#182F36" font-weight="400" text-anchor="start">Original final</text>
+<path d="M205.0 161.0 L775.0 161.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 161.0 L446.5 161.0" stroke="#14675E" stroke-width="9"/>
+<text x="874" y="166" font-size="15" fill="#14675E" font-weight="700" text-anchor="end">42.36%</text>
+<path d="M205.0 180.0 L775.0 180.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 180.0 L260.4 180.0" stroke="#AB472C" stroke-width="9"/>
+<text x="874" y="185" font-size="15" fill="#AB472C" font-weight="700" text-anchor="end">9.72%</text>
+<text x="34" y="230" font-size="17" fill="#182F36" font-weight="400" text-anchor="start">Ordinary</text>
+<path d="M205.0 215.0 L775.0 215.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 215.0 L673.4 215.0" stroke="#14675E" stroke-width="9"/>
+<text x="874" y="220" font-size="15" fill="#14675E" font-weight="700" text-anchor="end">82.18%</text>
+<path d="M205.0 234.0 L775.0 234.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 234.0 L207.6 234.0" stroke="#AB472C" stroke-width="9"/>
+<text x="874" y="239" font-size="15" fill="#AB472C" font-weight="700" text-anchor="end">0.46%</text>
+<rect x="14" y="254" width="892" height="49" rx="5" fill="#DEF0E7"/>
+<text x="34" y="284" font-size="17" fill="#182F36" font-weight="600" text-anchor="start">25% JOIN</text>
+<path d="M205.0 269.0 L775.0 269.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 269.0 L660.2 269.0" stroke="#14675E" stroke-width="9"/>
+<text x="874" y="274" font-size="15" fill="#14675E" font-weight="700" text-anchor="end">79.86%</text>
+<path d="M205.0 288.0 L775.0 288.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 288.0 L515.1 288.0" stroke="#AB472C" stroke-width="9"/>
+<text x="874" y="293" font-size="15" fill="#AB472C" font-weight="700" text-anchor="end">54.40%</text>
+<text x="34" y="338" font-size="17" fill="#182F36" font-weight="400" text-anchor="start">50% JOIN</text>
+<path d="M205.0 323.0 L775.0 323.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 323.0 L653.6 323.0" stroke="#14675E" stroke-width="9"/>
+<text x="874" y="328" font-size="15" fill="#14675E" font-weight="700" text-anchor="end">78.70%</text>
+<path d="M205.0 342.0 L775.0 342.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 342.0 L474.2 342.0" stroke="#AB472C" stroke-width="9"/>
+<text x="874" y="347" font-size="15" fill="#AB472C" font-weight="700" text-anchor="end">47.22%</text>
+<text x="34" y="392" font-size="17" fill="#182F36" font-weight="400" text-anchor="start">75% JOIN</text>
+<path d="M205.0 377.0 L775.0 377.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 377.0 L654.9 377.0" stroke="#14675E" stroke-width="9"/>
+<text x="874" y="382" font-size="15" fill="#14675E" font-weight="700" text-anchor="end">78.94%</text>
+<path d="M205.0 396.0 L775.0 396.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 396.0 L466.2 396.0" stroke="#AB472C" stroke-width="9"/>
+<text x="874" y="401" font-size="15" fill="#AB472C" font-weight="700" text-anchor="end">45.83%</text>
+<text x="34" y="446" font-size="17" fill="#182F36" font-weight="400" text-anchor="start">JOIN only</text>
+<path d="M205.0 431.0 L775.0 431.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 431.0 L207.6 431.0" stroke="#14675E" stroke-width="9"/>
+<text x="874" y="436" font-size="15" fill="#14675E" font-weight="700" text-anchor="end">0.46%</text>
+<path d="M205.0 450.0 L775.0 450.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 450.0 L504.5 450.0" stroke="#AB472C" stroke-width="9"/>
+<text x="874" y="455" font-size="15" fill="#AB472C" font-weight="700" text-anchor="end">52.55%</text>
+<text x="34" y="500" font-size="17" fill="#182F36" font-weight="400" text-anchor="start">25% then 75%</text>
+<path d="M205.0 485.0 L775.0 485.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 485.0 L640.4 485.0" stroke="#14675E" stroke-width="9"/>
+<text x="874" y="490" font-size="15" fill="#14675E" font-weight="700" text-anchor="end">76.39%</text>
+<path d="M205.0 504.0 L775.0 504.0" stroke="#e1e8e6" stroke-width="9"/>
+<path d="M205.0 504.0 L496.6 504.0" stroke="#AB472C" stroke-width="9"/>
+<text x="874" y="509" font-size="15" fill="#AB472C" font-weight="700" text-anchor="end">51.16%</text>
+<text x="34" y="540" font-size="16" fill="#182F36" font-weight="400" text-anchor="start">Green shading marks the development choice. Each continuation averages three training seeds.</text>
+</g></svg>

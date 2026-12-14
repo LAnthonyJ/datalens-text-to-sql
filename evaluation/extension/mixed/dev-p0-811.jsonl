@@ -1,0 +1,144 @@
+{"id": "harbor-match", "answer": "SELECT harbor.name, cost FROM berth WHERE harbor_ref IS NOT NULL;", "tokens": 15, "truncated": false}
+{"id": "harbor-anti", "answer": "SELECT id FROM harbor WHERE harbor_ref IS NULL;", "tokens": 11, "truncated": false}
+{"id": "harbor-filter", "answer": "SELECT entry_id FROM berth WHERE cost >= 5;", "tokens": 12, "truncated": false}
+{"id": "harbor-count", "answer": "SELECT COUNT(cost) FROM berth;", "tokens": 8, "truncated": false}
+{"id": "harbor-zero", "answer": "SELECT COUNT(cost) FROM berth;", "tokens": 8, "truncated": false}
+{"id": "harbor-nonnull", "answer": "SELECT harbor.name, cost FROM berth WHERE harbor_ref IS NOT NULL;", "tokens": 15, "truncated": false}
+{"id": "harbor-group", "answer": "SELECT harbor_ref, AVG(cost) FROM berth GROUP BY harbor_ref;", "tokens": 15, "truncated": false}
+{"id": "harbor-distinct", "answer": "SELECT DISTINCT harbor_ref FROM berth WHERE harbor_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "harbor-high", "answer": "SELECT name, entry_id FROM berth WHERE cost >= 5;", "tokens": 14, "truncated": false}
+{"id": "harbor-many", "answer": "SELECT harbor.id FROM harbor WHERE COUNT(berth) >= 2;", "tokens": 16, "truncated": false}
+{"id": "harbor-different", "answer": "SELECT DISTINCT harbor_ref FROM berth WHERE harbor_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "harbor-sumhigh", "answer": "SELECT SUM(cost) FROM berth WHERE cost >= 5;", "tokens": 13, "truncated": false}
+{"id": "acrobat-match", "answer": "SELECT title, units FROM routine GROUP BY title, units;", "tokens": 13, "truncated": false}
+{"id": "acrobat-anti", "answer": "SELECT acrobat_id FROM acrobat WHERE routine.owner_id IS NULL;", "tokens": 15, "truncated": false}
+{"id": "acrobat-filter", "answer": "SELECT entry_id FROM routine WHERE units >= 5;", "tokens": 12, "truncated": false}
+{"id": "acrobat-count", "answer": "SELECT COUNT(units) FROM routine;", "tokens": 8, "truncated": false}
+{"id": "acrobat-zero", "answer": "SELECT COUNT(units) FROM routine;", "tokens": 8, "truncated": false}
+{"id": "acrobat-nonnull", "answer": "SELECT title, units FROM routine WHERE units IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "acrobat-group", "answer": "SELECT owner_id, AVG(units) FROM routine GROUP BY owner_id;", "tokens": 15, "truncated": false}
+{"id": "acrobat-distinct", "answer": "SELECT DISTINCT owner_id FROM routine WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "acrobat-high", "answer": "SELECT title, entry_id FROM routine WHERE units >= 5;", "tokens": 14, "truncated": false}
+{"id": "acrobat-many", "answer": "SELECT COUNT(units) FROM routine WHERE units >= 2;", "tokens": 13, "truncated": false}
+{"id": "acrobat-different", "answer": "SELECT DISTINCT owner_id FROM routine WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "acrobat-sumhigh", "answer": "SELECT SUM(units) FROM routine WHERE units >= 5;", "tokens": 13, "truncated": false}
+{"id": "mason-match", "answer": "SELECT label, amount FROM job GROUP BY label, amount;", "tokens": 13, "truncated": false}
+{"id": "mason-anti", "answer": "SELECT mason_no FROM mason WHERE parent_code IS NULL;", "tokens": 14, "truncated": false}
+{"id": "mason-filter", "answer": "SELECT entry_id FROM job WHERE amount >= 5;", "tokens": 12, "truncated": false}
+{"id": "mason-count", "answer": "SELECT COUNT(amount) FROM job;", "tokens": 8, "truncated": false}
+{"id": "mason-zero", "answer": "SELECT COUNT(amount) FROM job;", "tokens": 8, "truncated": false}
+{"id": "mason-nonnull", "answer": "SELECT label, amount FROM job WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "mason-group", "answer": "SELECT parent_code, AVG(amount) FROM job GROUP BY parent_code;", "tokens": 15, "truncated": false}
+{"id": "mason-distinct", "answer": "SELECT DISTINCT parent_code FROM job WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "mason-high", "answer": "SELECT label, entry_id FROM job WHERE amount >= 5;", "tokens": 14, "truncated": false}
+{"id": "mason-many", "answer": "SELECT mason_no FROM mason GROUP BY mason_no HAVING COUNT(amount) >= 2;", "tokens": 22, "truncated": false}
+{"id": "mason-different", "answer": "SELECT DISTINCT parent_code FROM job WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "mason-sumhigh", "answer": "SELECT SUM(amount) FROM job WHERE amount >= 5;", "tokens": 13, "truncated": false}
+{"id": "lodge-match", "answer": "SELECT name, rating FROM guest WHERE lodge_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "lodge-anti", "answer": "SELECT CODE FROM lodge WHERE lodge_key IS NULL;", "tokens": 11, "truncated": false}
+{"id": "lodge-filter", "answer": "SELECT entry_id FROM guest WHERE rating >= 5;", "tokens": 12, "truncated": false}
+{"id": "lodge-count", "answer": "SELECT COUNT(rating) FROM guest;", "tokens": 9, "truncated": false}
+{"id": "lodge-zero", "answer": "SELECT lodge_key, COUNT(rating) FROM guest GROUP BY lodge_key;", "tokens": 16, "truncated": false}
+{"id": "lodge-nonnull", "answer": "SELECT name, rating FROM guest WHERE lodge_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "lodge-group", "answer": "SELECT lodge_key, AVG(rating) FROM guest GROUP BY lodge_key;", "tokens": 16, "truncated": false}
+{"id": "lodge-distinct", "answer": "SELECT DISTINCT lodge_key FROM guest WHERE lodge_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "lodge-high", "answer": "SELECT name, entry_id FROM guest WHERE rating >= 5;", "tokens": 14, "truncated": false}
+{"id": "lodge-many", "answer": "SELECT lodge_key FROM guest GROUP BY lodge_key HAVING COUNT(rating) >= 2;", "tokens": 20, "truncated": false}
+{"id": "lodge-different", "answer": "SELECT DISTINCT lodge_key FROM guest WHERE lodge_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "lodge-sumhigh", "answer": "SELECT SUM(rating) FROM guest WHERE rating >= 5;", "tokens": 14, "truncated": false}
+{"id": "botanist-match", "answer": "SELECT title, fee FROM plant WHERE botanist_ref IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "botanist-anti", "answer": "SELECT id FROM botanist WHERE botanist_ref IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "botanist-filter", "answer": "SELECT entry_id FROM plant WHERE fee >= 5;", "tokens": 12, "truncated": false}
+{"id": "botanist-count", "answer": "SELECT COUNT(fee) FROM plant;", "tokens": 9, "truncated": false}
+{"id": "botanist-zero", "answer": "SELECT botanist_id, COUNT(fee) FROM plant GROUP BY botanist_id;", "tokens": 20, "truncated": false}
+{"id": "botanist-nonnull", "answer": "SELECT botanist.title, fee FROM plant WHERE fee IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "botanist-group", "answer": "SELECT botanist_ref, AVG(fee) FROM plant GROUP BY botanist_ref;", "tokens": 20, "truncated": false}
+{"id": "botanist-distinct", "answer": "SELECT DISTINCT botanist_ref FROM plant WHERE botanist_ref IS NOT NULL;", "tokens": 18, "truncated": false}
+{"id": "botanist-high", "answer": "SELECT title, entry_id FROM plant WHERE fee >= 5;", "tokens": 14, "truncated": false}
+{"id": "botanist-many", "answer": "SELECT botanist_id FROM plant WHERE fee > 2;", "tokens": 14, "truncated": false}
+{"id": "botanist-different", "answer": "SELECT DISTINCT botanist_ref FROM plant WHERE botanist_ref IS NOT NULL;", "tokens": 18, "truncated": false}
+{"id": "botanist-sumhigh", "answer": "SELECT SUM(fee) FROM plant WHERE fee >= 5;", "tokens": 14, "truncated": false}
+{"id": "baker-match", "answer": "SELECT label, cost FROM loaf GROUP BY label, cost;", "tokens": 13, "truncated": false}
+{"id": "baker-anti", "answer": "SELECT baker_id FROM baker WHERE owner_id IS NULL;", "tokens": 12, "truncated": false}
+{"id": "baker-filter", "answer": "SELECT entry_id FROM loaf WHERE cost >= 5;", "tokens": 12, "truncated": false}
+{"id": "baker-count", "answer": "SELECT COUNT(cost) FROM loaf;", "tokens": 8, "truncated": false}
+{"id": "baker-zero", "answer": "SELECT COUNT(cost) FROM loaf;", "tokens": 8, "truncated": false}
+{"id": "baker-nonnull", "answer": "SELECT baker.label, cost FROM baker JOIN loaf ON baker.baker_id = loaf.owner_id;", "tokens": 20, "truncated": false}
+{"id": "baker-group", "answer": "SELECT owner_id, AVG(cost) FROM loaf GROUP BY owner_id;", "tokens": 15, "truncated": false}
+{"id": "baker-distinct", "answer": "SELECT DISTINCT owner_id FROM loaf WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "baker-high", "answer": "SELECT label, entry_id FROM loaf WHERE cost >= 5;", "tokens": 14, "truncated": false}
+{"id": "baker-many", "answer": "SELECT baker_id FROM loaf GROUP BY baker_id HAVING COUNT(cost) >= 2;", "tokens": 19, "truncated": false}
+{"id": "baker-different", "answer": "SELECT DISTINCT owner_id FROM loaf WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "baker-sumhigh", "answer": "SELECT SUM(cost) FROM loaf WHERE cost >= 5;", "tokens": 13, "truncated": false}
+{"id": "canvas-match", "answer": "SELECT name, units FROM stain GROUP BY name, units;", "tokens": 13, "truncated": false}
+{"id": "canvas-anti", "answer": "SELECT canvas_no FROM canvas WHERE parent_code IS NULL;", "tokens": 12, "truncated": false}
+{"id": "canvas-filter", "answer": "SELECT entry_id FROM stain WHERE units >= 5;", "tokens": 12, "truncated": false}
+{"id": "canvas-count", "answer": "SELECT COUNT(units) FROM stain;", "tokens": 8, "truncated": false}
+{"id": "canvas-zero", "answer": "SELECT COUNT(units) FROM stain;", "tokens": 8, "truncated": false}
+{"id": "canvas-nonnull", "answer": "SELECT name, units FROM stain WHERE units IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "canvas-group", "answer": "SELECT parent_code, AVG(units) FROM stain GROUP BY parent_code;", "tokens": 15, "truncated": false}
+{"id": "canvas-distinct", "answer": "SELECT DISTINCT parent_code FROM stain WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "canvas-high", "answer": "SELECT name, entry_id FROM stain WHERE units >= 5;", "tokens": 14, "truncated": false}
+{"id": "canvas-many", "answer": "SELECT canvas_no FROM canvas GROUP BY canvas_no HAVING COUNT(units) >= 2;", "tokens": 19, "truncated": false}
+{"id": "canvas-different", "answer": "SELECT DISTINCT parent_code FROM stain WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "canvas-sumhigh", "answer": "SELECT SUM(units) FROM stain WHERE units >= 5;", "tokens": 13, "truncated": false}
+{"id": "referee-match", "answer": "SELECT title, amount FROM game WHERE referee_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "referee-anti", "answer": "SELECT CODE FROM referee WHERE referee_key IS NULL;", "tokens": 11, "truncated": false}
+{"id": "referee-filter", "answer": "SELECT entry_id FROM game WHERE amount >= 5;", "tokens": 12, "truncated": false}
+{"id": "referee-count", "answer": "SELECT COUNT(amount) FROM game;", "tokens": 8, "truncated": false}
+{"id": "referee-zero", "answer": "SELECT COUNT(amount) FROM game;", "tokens": 8, "truncated": false}
+{"id": "referee-nonnull", "answer": "SELECT title, amount FROM game WHERE amount IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "referee-group", "answer": "SELECT referee_key, AVG(amount) FROM game GROUP BY referee_key;", "tokens": 15, "truncated": false}
+{"id": "referee-distinct", "answer": "SELECT DISTINCT referee_key FROM game WHERE referee_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "referee-high", "answer": "SELECT title, entry_id FROM game WHERE amount >= 5;", "tokens": 14, "truncated": false}
+{"id": "referee-many", "answer": "SELECT referee_key FROM game WHERE COUNT(referee_key) >= 2;", "tokens": 16, "truncated": false}
+{"id": "referee-different", "answer": "SELECT DISTINCT referee_key FROM game WHERE referee_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "referee-sumhigh", "answer": "SELECT SUM(amount) FROM game WHERE amount >= 5;", "tokens": 13, "truncated": false}
+{"id": "dentist_office-match", "answer": "SELECT label, rating FROM checkup GROUP BY label, rating;", "tokens": 14, "truncated": false}
+{"id": "dentist_office-anti", "answer": "SELECT id FROM dentist_office;", "tokens": 7, "truncated": false}
+{"id": "dentist_office-filter", "answer": "SELECT entry_id FROM checkup WHERE rating >= 5;", "tokens": 13, "truncated": false}
+{"id": "dentist_office-count", "answer": "SELECT COUNT(rating) FROM checkup;", "tokens": 10, "truncated": false}
+{"id": "dentist_office-zero", "answer": "SELECT COUNT(dentist_office_ref) FROM checkup;", "tokens": 13, "truncated": false}
+{"id": "dentist_office-nonnull", "answer": "SELECT label, rating FROM checkup WHERE rating IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "dentist_office-group", "answer": "SELECT dentist_office_ref, AVG(rating) FROM checkup GROUP BY dentist_office_ref;", "tokens": 19, "truncated": false}
+{"id": "dentist_office-distinct", "answer": "SELECT DISTINCT dentist_office_ref FROM checkup WHERE dentist_office_ref IS NOT NULL;", "tokens": 17, "truncated": false}
+{"id": "dentist_office-high", "answer": "SELECT label, entry_id FROM checkup WHERE rating >= 5;", "tokens": 15, "truncated": false}
+{"id": "dentist_office-many", "answer": "SELECT DISTINCT dentist_office_ref FROM checkup WHERE COUNT(rating) >= 2;", "tokens": 18, "truncated": false}
+{"id": "dentist_office-different", "answer": "SELECT DISTINCT dentist_office_ref FROM checkup WHERE dentist_office_ref IS NOT NULL;", "tokens": 17, "truncated": false}
+{"id": "dentist_office-sumhigh", "answer": "SELECT SUM(rating) FROM checkup WHERE rating >= 5;", "tokens": 15, "truncated": false}
+{"id": "forge-match", "answer": "SELECT name, fee FROM tool GROUP BY name, fee;", "tokens": 13, "truncated": false}
+{"id": "forge-anti", "answer": "SELECT forge_id FROM forge WHERE tool IS NULL;", "tokens": 11, "truncated": false}
+{"id": "forge-filter", "answer": "SELECT entry_id FROM tool WHERE fee >= 5;", "tokens": 12, "truncated": false}
+{"id": "forge-count", "answer": "SELECT COUNT(fee) FROM tool;", "tokens": 9, "truncated": false}
+{"id": "forge-zero", "answer": "SELECT COUNT(fee) FROM tool;", "tokens": 9, "truncated": false}
+{"id": "forge-nonnull", "answer": "SELECT name, fee FROM tool WHERE fee IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "forge-group", "answer": "SELECT owner_id, AVG(fee) FROM tool GROUP BY owner_id;", "tokens": 16, "truncated": false}
+{"id": "forge-distinct", "answer": "SELECT DISTINCT owner_id FROM tool WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "forge-high", "answer": "SELECT name, entry_id FROM tool WHERE fee >= 5;", "tokens": 14, "truncated": false}
+{"id": "forge-many", "answer": "SELECT forge_id FROM forge GROUP BY forge_id HAVING COUNT(tool) >= 2;", "tokens": 19, "truncated": false}
+{"id": "forge-different", "answer": "SELECT DISTINCT owner_id FROM tool WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "forge-sumhigh", "answer": "SELECT SUM(fee) FROM tool WHERE fee >= 5;", "tokens": 14, "truncated": false}
+{"id": "composer-match", "answer": "SELECT title, cost FROM piece GROUP BY title, cost;", "tokens": 13, "truncated": false}
+{"id": "composer-anti", "answer": "SELECT composer_no FROM composer WHERE parent_code IS NULL;", "tokens": 12, "truncated": false}
+{"id": "composer-filter", "answer": "SELECT entry_id FROM piece WHERE cost >= 5;", "tokens": 12, "truncated": false}
+{"id": "composer-count", "answer": "SELECT COUNT(cost) FROM piece;", "tokens": 8, "truncated": false}
+{"id": "composer-zero", "answer": "SELECT composer_no, COUNT(cost) FROM piece GROUP BY composer_no;", "tokens": 15, "truncated": false}
+{"id": "composer-nonnull", "answer": "SELECT title, cost FROM piece WHERE cost IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "composer-group", "answer": "SELECT parent_code, AVG(cost) FROM piece GROUP BY parent_code;", "tokens": 15, "truncated": false}
+{"id": "composer-distinct", "answer": "SELECT DISTINCT parent_code FROM piece WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "composer-high", "answer": "SELECT title, entry_id FROM composer WHERE cost >= 5;", "tokens": 14, "truncated": false}
+{"id": "composer-many", "answer": "SELECT composer_no FROM composer GROUP BY composer_no HAVING COUNT(cost) >= 2;", "tokens": 19, "truncated": false}
+{"id": "composer-different", "answer": "SELECT DISTINCT parent_code FROM piece WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "composer-sumhigh", "answer": "SELECT SUM(cost) FROM piece WHERE cost >= 5;", "tokens": 13, "truncated": false}
+{"id": "miller-match", "answer": "SELECT label, units FROM grain WHERE miller_key IS NOT NULL;", "tokens": 15, "truncated": false}
+{"id": "miller-anti", "answer": "SELECT code FROM miller WHERE miller_key IS NULL;", "tokens": 13, "truncated": false}
+{"id": "miller-filter", "answer": "SELECT entry_id FROM grain WHERE units >= 5;", "tokens": 12, "truncated": false}
+{"id": "miller-count", "answer": "SELECT COUNT(units) FROM grain;", "tokens": 8, "truncated": false}
+{"id": "miller-zero", "answer": "SELECT COUNT(units) FROM grain;", "tokens": 8, "truncated": false}
+{"id": "miller-nonnull", "answer": "SELECT label, units FROM grain WHERE units IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "miller-group", "answer": "SELECT miller_key, AVG(units) FROM grain GROUP BY miller_key;", "tokens": 17, "truncated": false}
+{"id": "miller-distinct", "answer": "SELECT DISTINCT miller_key FROM grain WHERE miller_key IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "miller-high", "answer": "SELECT label, entry_id FROM grain WHERE units >= 5;", "tokens": 14, "truncated": false}
+{"id": "miller-many", "answer": "SELECT miller_key FROM grain GROUP BY miller_key HAVING COUNT(units) >= 2;", "tokens": 21, "truncated": false}
+{"id": "miller-different", "answer": "SELECT DISTINCT miller_key FROM grain WHERE miller_key IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "miller-sumhigh", "answer": "SELECT SUM(units) FROM grain WHERE units >= 5;", "tokens": 13, "truncated": false}

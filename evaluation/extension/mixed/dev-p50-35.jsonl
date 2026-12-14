@@ -1,0 +1,144 @@
+{"id": "harbor-match", "answer": "SELECT p.name, c.cost FROM harbor p JOIN berth c ON p.id = c.harbor_ref;", "tokens": 22, "truncated": false}
+{"id": "harbor-anti", "answer": "SELECT p.id FROM harbor p WHERE NOT EXISTS (SELECT 1 FROM berth c WHERE c.harbor_ref=p.id);", "tokens": 25, "truncated": false}
+{"id": "harbor-filter", "answer": "SELECT entry_id FROM berth WHERE cost >= 5;", "tokens": 12, "truncated": false}
+{"id": "harbor-count", "answer": "SELECT COUNT(cost) FROM berth;", "tokens": 8, "truncated": false}
+{"id": "harbor-zero", "answer": "SELECT p.id, COUNT(c.harbor_ref) FROM harbor p LEFT JOIN berth c ON p.id=c.harbor_ref GROUP BY p.id;", "tokens": 30, "truncated": false}
+{"id": "harbor-nonnull", "answer": "SELECT p.name, c.cost FROM harbor p JOIN berth c ON p.id = c.harbor_ref;", "tokens": 22, "truncated": false}
+{"id": "harbor-group", "answer": "SELECT harbor_ref, AVG(cost) FROM berth GROUP BY harbor_ref;", "tokens": 15, "truncated": false}
+{"id": "harbor-distinct", "answer": "SELECT DISTINCT harbor_ref FROM berth WHERE harbor_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "harbor-high", "answer": "SELECT p.name, c.entry_id FROM harbor p JOIN berth c ON p.id = c.harbor_ref WHERE c.cost >= 5;", "tokens": 29, "truncated": false}
+{"id": "harbor-many", "answer": "SELECT p.id FROM harbor p WHERE COUNT(c.harbor_ref) >= 2;", "tokens": 18, "truncated": false}
+{"id": "harbor-different", "answer": "SELECT DISTINCT harbor_ref FROM berth WHERE harbor_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "harbor-sumhigh", "answer": "SELECT SUM(cost) FROM berth WHERE cost >= 5;", "tokens": 13, "truncated": false}
+{"id": "acrobat-match", "answer": "SELECT p.title, c.units FROM acrobat p JOIN routine c ON p.acrobat_id = c.owner_id;", "tokens": 24, "truncated": false}
+{"id": "acrobat-anti", "answer": "SELECT p.critic_id FROM acrobat p WHERE NOT EXISTS (SELECT 1 FROM routine c WHERE c.owner_id=p.critic_id);", "tokens": 29, "truncated": false}
+{"id": "acrobat-filter", "answer": "SELECT entry_id FROM routine WHERE units >= 5;", "tokens": 12, "truncated": false}
+{"id": "acrobat-count", "answer": "SELECT COUNT(units) FROM routine;", "tokens": 8, "truncated": false}
+{"id": "acrobat-zero", "answer": "SELECT p.acrobat_id, COUNT(c.owner_id) FROM acrobat p LEFT JOIN routine c ON p.acrobat_id=c.owner_id GROUP BY p.acrobat_id;", "tokens": 35, "truncated": false}
+{"id": "acrobat-nonnull", "answer": "SELECT p.title, c.units FROM acrobat p JOIN routine c ON p.acrobat_id = c.owner_id;", "tokens": 24, "truncated": false}
+{"id": "acrobat-group", "answer": "SELECT owner_id, AVG(units) FROM routine GROUP BY owner_id;", "tokens": 15, "truncated": false}
+{"id": "acrobat-distinct", "answer": "SELECT DISTINCT owner_id FROM routine WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "acrobat-high", "answer": "SELECT p.title, c.units FROM acrobat p JOIN routine c ON p.acrobat_id = c.owner_id WHERE c.units >= 5;", "tokens": 30, "truncated": false}
+{"id": "acrobat-many", "answer": "SELECT p.acrobat_id FROM acrobat p WHERE COUNT(c.units) >= 2;", "tokens": 19, "truncated": false}
+{"id": "acrobat-different", "answer": "SELECT DISTINCT owner_id FROM routine WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "acrobat-sumhigh", "answer": "SELECT SUM(units) FROM routine WHERE units >= 5;", "tokens": 13, "truncated": false}
+{"id": "mason-match", "answer": "SELECT p.label, c.amount FROM mason p JOIN job c ON p.mason_no = c.parent_code;", "tokens": 24, "truncated": false}
+{"id": "mason-anti", "answer": "SELECT p.mason_no FROM mason p WHERE NOT EXISTS (SELECT 1 FROM job c WHERE c.parent_code=p.mason_no);", "tokens": 29, "truncated": false}
+{"id": "mason-filter", "answer": "SELECT entry_id FROM job WHERE amount >= 5;", "tokens": 12, "truncated": false}
+{"id": "mason-count", "answer": "SELECT COUNT(amount) FROM job;", "tokens": 8, "truncated": false}
+{"id": "mason-zero", "answer": "SELECT p.mason_no, COUNT(c.parent_code) FROM mason p LEFT JOIN job c ON p.mason_no=c.parent_code GROUP BY p.mason_no;", "tokens": 35, "truncated": false}
+{"id": "mason-nonnull", "answer": "SELECT p.label, c.amount FROM mason p JOIN job c ON p.mason_no = c.parent_code;", "tokens": 24, "truncated": false}
+{"id": "mason-group", "answer": "SELECT parent_code, AVG(amount) FROM job GROUP BY parent_code;", "tokens": 15, "truncated": false}
+{"id": "mason-distinct", "answer": "SELECT DISTINCT parent_code FROM job WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "mason-high", "answer": "SELECT p.label, c.amount FROM mason p JOIN job c ON p.mason_no = c.parent_code WHERE c.amount >= 5;", "tokens": 30, "truncated": false}
+{"id": "mason-many", "answer": "SELECT p.mason_no FROM mason p WHERE COUNT(c.amount) >= 2;", "tokens": 19, "truncated": false}
+{"id": "mason-different", "answer": "SELECT DISTINCT parent_code FROM job WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "mason-sumhigh", "answer": "SELECT SUM(amount) FROM job WHERE amount >= 5;", "tokens": 13, "truncated": false}
+{"id": "lodge-match", "answer": "SELECT p.name, c.rating FROM lodge p JOIN guest c ON p.code = c.lodge_key;", "tokens": 22, "truncated": false}
+{"id": "lodge-anti", "answer": "SELECT p.code FROM lodge p WHERE NOT EXISTS (SELECT 1 FROM guest c WHERE c.lodge_key=p.code);", "tokens": 25, "truncated": false}
+{"id": "lodge-filter", "answer": "SELECT entry_id FROM guest WHERE rating >= 5;", "tokens": 12, "truncated": false}
+{"id": "lodge-count", "answer": "SELECT COUNT(rating) FROM guest;", "tokens": 9, "truncated": false}
+{"id": "lodge-zero", "answer": "SELECT p.lodge_key, COUNT(c.lodge_key) FROM lodge p LEFT JOIN guest c ON p.code=c.lodge_key GROUP BY p.code;", "tokens": 32, "truncated": false}
+{"id": "lodge-nonnull", "answer": "SELECT p.name, c.rating FROM lodge p JOIN guest c ON p.code = c.lodge_key;", "tokens": 22, "truncated": false}
+{"id": "lodge-group", "answer": "SELECT lodge_key, AVG(rating) FROM guest GROUP BY lodge_key;", "tokens": 16, "truncated": false}
+{"id": "lodge-distinct", "answer": "SELECT DISTINCT lodge_key FROM guest WHERE lodge_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "lodge-high", "answer": "SELECT p.name, c.entry_id FROM lodge p JOIN guest c ON p.code = c.lodge_key WHERE c.rating >= 5;", "tokens": 29, "truncated": false}
+{"id": "lodge-many", "answer": "SELECT p.lodge_key FROM lodge p WHERE COUNT(c.lodge_key) >= 2;", "tokens": 20, "truncated": false}
+{"id": "lodge-different", "answer": "SELECT DISTINCT lodge_key FROM guest WHERE lodge_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "lodge-sumhigh", "answer": "SELECT SUM(rating) FROM guest WHERE rating >= 5;", "tokens": 14, "truncated": false}
+{"id": "botanist-match", "answer": "SELECT p.title, c.fee FROM botanist p JOIN plant c ON p.id = c.botanist_ref;", "tokens": 26, "truncated": false}
+{"id": "botanist-anti", "answer": "SELECT p.id FROM botanist p WHERE NOT EXISTS (SELECT 1 FROM plant c WHERE c.botanist_ref=p.id);", "tokens": 28, "truncated": false}
+{"id": "botanist-filter", "answer": "SELECT entry_id FROM plant WHERE fee >= 5;", "tokens": 12, "truncated": false}
+{"id": "botanist-count", "answer": "SELECT COUNT(fee) FROM plant;", "tokens": 9, "truncated": false}
+{"id": "botanist-zero", "answer": "SELECT p.id, COUNT(c.botanist_ref) FROM botanist p LEFT JOIN plant c ON p.id=c.botanist_ref GROUP BY p.id;", "tokens": 34, "truncated": false}
+{"id": "botanist-nonnull", "answer": "SELECT p.title, c.fee FROM botanist p JOIN plant c ON p.id = c.botanist_ref;", "tokens": 26, "truncated": false}
+{"id": "botanist-group", "answer": "SELECT botanist_ref, AVG(fee) FROM plant GROUP BY botanist_ref;", "tokens": 20, "truncated": false}
+{"id": "botanist-distinct", "answer": "SELECT DISTINCT botanist_ref FROM plant WHERE botanist_ref IS NOT NULL;", "tokens": 18, "truncated": false}
+{"id": "botanist-high", "answer": "SELECT p.title, c.entry_id FROM botanist p JOIN plant c ON p.id = c.botanist_ref WHERE c.fee >= 5;", "tokens": 33, "truncated": false}
+{"id": "botanist-many", "answer": "SELECT p.id FROM botanist p WHERE COUNT(c.botanist_ref) >= 2;", "tokens": 21, "truncated": false}
+{"id": "botanist-different", "answer": "SELECT DISTINCT botanist_ref FROM plant WHERE botanist_ref IS NOT NULL;", "tokens": 18, "truncated": false}
+{"id": "botanist-sumhigh", "answer": "SELECT SUM(fee) FROM plant WHERE fee >= 5;", "tokens": 14, "truncated": false}
+{"id": "baker-match", "answer": "SELECT p.label, c.cost FROM baker p JOIN loaf c ON p.baker_id = c.owner_id;", "tokens": 23, "truncated": false}
+{"id": "baker-anti", "answer": "SELECT p.baker_id FROM baker p WHERE NOT EXISTS (SELECT 1 FROM loaf c WHERE c.owner_id=p.baker_id);", "tokens": 28, "truncated": false}
+{"id": "baker-filter", "answer": "SELECT entry_id FROM loaf WHERE cost >= 5;", "tokens": 12, "truncated": false}
+{"id": "baker-count", "answer": "SELECT COUNT(cost) FROM loaf;", "tokens": 8, "truncated": false}
+{"id": "baker-zero", "answer": "SELECT p.baker_id, COUNT(c.owner_id) FROM baker p LEFT JOIN loaf c ON p.baker_id=c.owner_id GROUP BY p.baker_id;", "tokens": 34, "truncated": false}
+{"id": "baker-nonnull", "answer": "SELECT p.label, c.cost FROM baker p JOIN loaf c ON p.baker_id = c.owner_id;", "tokens": 23, "truncated": false}
+{"id": "baker-group", "answer": "SELECT owner_id, AVG(cost) FROM loaf GROUP BY owner_id;", "tokens": 15, "truncated": false}
+{"id": "baker-distinct", "answer": "SELECT DISTINCT owner_id FROM loaf WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "baker-high", "answer": "SELECT p.label, c.cost FROM baker p JOIN loaf c ON p.baker_id = c.owner_id WHERE c.cost >= 5;", "tokens": 29, "truncated": false}
+{"id": "baker-many", "answer": "SELECT p.baker_id FROM baker p WHERE COUNT(c.owner_id) >= 2;", "tokens": 19, "truncated": false}
+{"id": "baker-different", "answer": "SELECT DISTINCT owner_id FROM loaf WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "baker-sumhigh", "answer": "SELECT SUM(cost) FROM loaf WHERE cost >= 5;", "tokens": 13, "truncated": false}
+{"id": "canvas-match", "answer": "SELECT p.name, c.units FROM canvas p JOIN stain c ON p.canvas_no = c.parent_code;", "tokens": 22, "truncated": false}
+{"id": "canvas-anti", "answer": "SELECT p.canvas_no FROM canvas p WHERE NOT EXISTS (SELECT 1 FROM stain c WHERE c.parent_code=p.canvas_no);", "tokens": 26, "truncated": false}
+{"id": "canvas-filter", "answer": "SELECT entry_id FROM stain WHERE units >= 5;", "tokens": 12, "truncated": false}
+{"id": "canvas-count", "answer": "SELECT COUNT(units) FROM stain;", "tokens": 8, "truncated": false}
+{"id": "canvas-zero", "answer": "SELECT p.canvas_no, COUNT(c.parent_code) FROM canvas p LEFT JOIN stain c ON p.canvas_no=c.parent_code GROUP BY p.canvas_no;", "tokens": 31, "truncated": false}
+{"id": "canvas-nonnull", "answer": "SELECT p.name, c.units FROM canvas p JOIN stain c ON p.canvas_no = c.parent_code;", "tokens": 22, "truncated": false}
+{"id": "canvas-group", "answer": "SELECT parent_code, AVG(units) FROM stain GROUP BY parent_code;", "tokens": 15, "truncated": false}
+{"id": "canvas-distinct", "answer": "SELECT DISTINCT parent_code FROM stain WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "canvas-high", "answer": "SELECT p.name, c.stain_entry_id FROM canvas p JOIN stain c ON p.canvas_no = c.parent_code WHERE c.units >= 5;", "tokens": 31, "truncated": false}
+{"id": "canvas-many", "answer": "SELECT p.canvas_no FROM canvas p WHERE COUNT(c.parent_code) >= 2;", "tokens": 18, "truncated": false}
+{"id": "canvas-different", "answer": "SELECT DISTINCT parent_code FROM stain WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "canvas-sumhigh", "answer": "SELECT SUM(units) FROM stain WHERE units >= 5;", "tokens": 13, "truncated": false}
+{"id": "referee-match", "answer": "SELECT p.title, c.amount FROM referee p JOIN game c ON p.code = c.referee_key;", "tokens": 22, "truncated": false}
+{"id": "referee-anti", "answer": "SELECT p.code FROM referee p WHERE NOT EXISTS (SELECT 1 FROM game c WHERE c.referee_key=p.code);", "tokens": 25, "truncated": false}
+{"id": "referee-filter", "answer": "SELECT entry_id FROM game WHERE amount >= 5;", "tokens": 12, "truncated": false}
+{"id": "referee-count", "answer": "SELECT COUNT(amount) FROM game;", "tokens": 8, "truncated": false}
+{"id": "referee-zero", "answer": "SELECT p.referee_key, COUNT(c.referee_key) FROM referee p LEFT JOIN game c ON p.code=c.referee_key GROUP BY p.referee_key;", "tokens": 34, "truncated": false}
+{"id": "referee-nonnull", "answer": "SELECT p.title, c.amount FROM referee p JOIN game c ON p.code = c.referee_key WHERE c.amount IS NOT NULL;", "tokens": 28, "truncated": false}
+{"id": "referee-group", "answer": "SELECT referee_key, AVG(amount) FROM game GROUP BY referee_key;", "tokens": 15, "truncated": false}
+{"id": "referee-distinct", "answer": "SELECT DISTINCT referee_key FROM game WHERE referee_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "referee-high", "answer": "SELECT p.title, c.entry_id FROM referee p JOIN game c ON p.code = c.referee_key WHERE c.amount >= 5;", "tokens": 29, "truncated": false}
+{"id": "referee-many", "answer": "SELECT referee_key FROM game GROUP BY referee_key HAVING COUNT(referee_key) >= 2;", "tokens": 21, "truncated": false}
+{"id": "referee-different", "answer": "SELECT DISTINCT referee_key FROM game WHERE referee_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "referee-sumhigh", "answer": "SELECT SUM(amount) FROM game WHERE amount >= 5;", "tokens": 13, "truncated": false}
+{"id": "dentist_office-match", "answer": "SELECT p.label, c.rating FROM dentist_office p JOIN checkup c ON p.id = c.dentist_office_REF;", "tokens": 26, "truncated": false}
+{"id": "dentist_office-anti", "answer": "SELECT p.id FROM dentist_office p WHERE NOT EXISTS (SELECT 1 FROM checkup c WHERE c.dentist_office_id=p.id);", "tokens": 29, "truncated": false}
+{"id": "dentist_office-filter", "answer": "SELECT entry_id FROM checkup WHERE rating >= 5;", "tokens": 13, "truncated": false}
+{"id": "dentist_office-count", "answer": "SELECT COUNT(rating) FROM checkup;", "tokens": 10, "truncated": false}
+{"id": "dentist_office-zero", "answer": "SELECT p.dentist_office, COUNT(c.dentist_office_REF) FROM dentist_office p LEFT JOIN checkup c ON p.id=c.dentist_office_Ref GROUP BY p.id;", "tokens": 39, "truncated": false}
+{"id": "dentist_office-nonnull", "answer": "SELECT p.label, c.rating FROM dentist_office p JOIN checkup c ON p.id = c.dentist_office_REF;", "tokens": 26, "truncated": false}
+{"id": "dentist_office-group", "answer": "SELECT p.dentist_office_id, AVG(c.rating) FROM dentist_office p LEFT JOIN checkup c ON p.dentistOfficeRef=c.dentistOfficeID GROUP BY p.dentistoffice_id;", "tokens": 44, "truncated": false}
+{"id": "dentist_office-distinct", "answer": "SELECT DISTINCT dentist_office_ref FROM checkup WHERE dentist_office_ref IS NOT NULL;", "tokens": 17, "truncated": false}
+{"id": "dentist_office-high", "answer": "SELECT p.label, c.entry_id FROM dentist_office p JOIN checkup c ON p.id = c.dentist_office_REF WHERE c.rating >= 5;", "tokens": 33, "truncated": false}
+{"id": "dentist_office-many", "answer": "SELECT p.dentist_office FROM dentist_office p WHERE COUNT(c.dentist_office_REF) >= 2;", "tokens": 24, "truncated": false}
+{"id": "dentist_office-different", "answer": "SELECT DISTINCT dentist_office_ref FROM checkup WHERE dentist_office_ref IS NOT NULL;", "tokens": 17, "truncated": false}
+{"id": "dentist_office-sumhigh", "answer": "SELECT SUM(rating) FROM checkup WHERE rating >= 5;", "tokens": 15, "truncated": false}
+{"id": "forge-match", "answer": "SELECT p.name, c.fee FROM forge p JOIN tool c ON p.forge_id = c.owner_id;", "tokens": 24, "truncated": false}
+{"id": "forge-anti", "answer": "SELECT p.forge_id FROM forge p WHERE NOT EXISTS (SELECT 1 FROM tool c WHERE c.owner_id=p.forge_id);", "tokens": 28, "truncated": false}
+{"id": "forge-filter", "answer": "SELECT entry_id FROM tool WHERE fee >= 5;", "tokens": 12, "truncated": false}
+{"id": "forge-count", "answer": "SELECT COUNT(fee) FROM tool;", "tokens": 9, "truncated": false}
+{"id": "forge-zero", "answer": "SELECT p.forge_id, COUNT(c.owner_id) FROM forge p LEFT JOIN tool c ON p.forge_id=c.owner_id GROUP BY p.forge_id;", "tokens": 34, "truncated": false}
+{"id": "forge-nonnull", "answer": "SELECT p.name, c.fee FROM forge p JOIN tool c ON p.forge_id = c.owner_id;", "tokens": 24, "truncated": false}
+{"id": "forge-group", "answer": "SELECT owner_id, AVG(fee) FROM tool GROUP BY owner_id;", "tokens": 16, "truncated": false}
+{"id": "forge-distinct", "answer": "SELECT DISTINCT owner_id FROM tool WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "forge-high", "answer": "SELECT p.name, c.fee FROM forge p JOIN tool c ON p.forge_id = c.owner_id WHERE c.fee >= 5;", "tokens": 31, "truncated": false}
+{"id": "forge-many", "answer": "SELECT p.forge_id FROM forge p WHERE COUNT(c.owner_id) >= 2;", "tokens": 19, "truncated": false}
+{"id": "forge-different", "answer": "SELECT DISTINCT owner_id FROM tool WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "forge-sumhigh", "answer": "SELECT SUM(fee) FROM tool WHERE fee >= 5;", "tokens": 14, "truncated": false}
+{"id": "composer-match", "answer": "SELECT p.title, c.cost FROM composer p JOIN piece c ON p.composer_no = c.parent_code;", "tokens": 23, "truncated": false}
+{"id": "composer-anti", "answer": "SELECT p.composer_no FROM composer p WHERE NOT EXISTS (SELECT 1 FROM piece c WHERE c.parent_code=p.composer_no);", "tokens": 28, "truncated": false}
+{"id": "composer-filter", "answer": "SELECT entry_id FROM piece WHERE cost >= 5;", "tokens": 12, "truncated": false}
+{"id": "composer-count", "answer": "SELECT COUNT(cost) FROM piece;", "tokens": 8, "truncated": false}
+{"id": "composer-zero", "answer": "SELECT p.composer_no, COUNT(c.parent_code) FROM composer p LEFT JOIN piece c ON p.composer_no=c.parent_code GROUP BY p.composer_no;", "tokens": 34, "truncated": false}
+{"id": "composer-nonnull", "answer": "SELECT p.title, c.cost FROM composer p JOIN piece c ON p.composer_no = c.parent_code;", "tokens": 23, "truncated": false}
+{"id": "composer-group", "answer": "SELECT parent_code, AVG(cost) FROM piece GROUP BY parent_code;", "tokens": 15, "truncated": false}
+{"id": "composer-distinct", "answer": "SELECT DISTINCT parent_code FROM piece WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "composer-high", "answer": "SELECT p.title, c.cost FROM composer p JOIN piece c ON p.composer_no = c.parent_code WHERE c.cost >= 5;", "tokens": 29, "truncated": false}
+{"id": "composer-many", "answer": "SELECT p.composer_no FROM composer p WHERE COUNT(c.parent_code) >= 2;", "tokens": 19, "truncated": false}
+{"id": "composer-different", "answer": "SELECT DISTINCT parent_code FROM piece WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "composer-sumhigh", "answer": "SELECT SUM(cost) FROM piece WHERE cost >= 5;", "tokens": 13, "truncated": false}
+{"id": "miller-match", "answer": "SELECT p.label, c.units FROM miller p JOIN grain c ON p.code = c.miller_key;", "tokens": 23, "truncated": false}
+{"id": "miller-anti", "answer": "SELECT p.code FROM miller p WHERE NOT EXISTS (SELECT 1 FROM grain c WHERE c.miller_key=p.code);", "tokens": 26, "truncated": false}
+{"id": "miller-filter", "answer": "SELECT entry_id FROM grain WHERE units >= 5;", "tokens": 12, "truncated": false}
+{"id": "miller-count", "answer": "SELECT COUNT(units) FROM grain;", "tokens": 8, "truncated": false}
+{"id": "miller-zero", "answer": "SELECT p.miller_key, COUNT(c.miller_key) FROM miller p LEFT JOIN grain c ON p.miller_key=c.miller_key GROUP BY p.miller_key;", "tokens": 37, "truncated": false}
+{"id": "miller-nonnull", "answer": "SELECT p.label, c.units FROM miller p JOIN grain c ON p.code = c.miller_key WHERE c.units IS NOT NULL;", "tokens": 29, "truncated": false}
+{"id": "miller-group", "answer": "SELECT p.miller_key, AVG(c.units) FROM miller p LEFT JOIN grain c ON p.miller_key = c.miller_key GROUP BY p.miller_key;", "tokens": 36, "truncated": false}
+{"id": "miller-distinct", "answer": "SELECT DISTINCT miller_key FROM grain WHERE miller_key IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "miller-high", "answer": "SELECT p.label, c.units FROM miller p JOIN grain c ON p.code = c.miller_key WHERE c.units >= 5;", "tokens": 29, "truncated": false}
+{"id": "miller-many", "answer": "SELECT p.miller_key FROM miller p WHERE COUNT(c.miller_key) >= 2;", "tokens": 21, "truncated": false}
+{"id": "miller-different", "answer": "SELECT DISTINCT miller_key FROM grain WHERE miller_key IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "miller-sumhigh", "answer": "SELECT SUM(units) FROM grain WHERE units >= 5;", "tokens": 13, "truncated": false}

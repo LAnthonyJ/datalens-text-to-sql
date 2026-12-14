@@ -1,0 +1,288 @@
+{"id": "beekeeper-match", "answer": "SELECT name, cost FROM hive WHERE beekeeper_ref=beekeeper.id;", "tokens": 16, "truncated": false}
+{"id": "beekeeper-anti", "answer": "SELECT id FROM hive WHERE beekeeper_ref IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "beekeeper-filter", "answer": "SELECT entry_id FROM hive WHERE cost>=5;", "tokens": 11, "truncated": false}
+{"id": "beekeeper-count", "answer": "SELECT COUNT(*) FROM hive WHERE beekeeper_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "beekeeper-zero", "answer": "SELECT COALESCE(SUM(cost),0) FROM hive WHERE beekeeper_ref=beekeeper.id;", "tokens": 23, "truncated": false}
+{"id": "beekeeper-nonnull", "answer": "SELECT p.name, c.cost FROM beekeeper p JOIN hive c ON c.beekeeper_ref=p.id WHERE c.cost IS NOT NULL;", "tokens": 29, "truncated": false}
+{"id": "beekeeper-group", "answer": "SELECT beekeeper_ref, AVG(cost) FROM hive WHERE beekeeper_ref IS NOT NULL GROUP BY beekeeper_ref;", "tokens": 24, "truncated": false}
+{"id": "beekeeper-distinct", "answer": "SELECT DISTINCT beekeeper_ref FROM hive WHERE beekeeper_ref IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "beekeeper-high", "answer": "SELECT name FROM hive WHERE beekeeper_ref = id AND cost >= 5;", "tokens": 17, "truncated": false}
+{"id": "beekeeper-many", "answer": "SELECT p.id FROM beekeeper p WHERE COUNT(c.beekeeper_ref)>=2;c.hive_id;p.id;", "tokens": 25, "truncated": false}
+{"id": "beekeeper-different", "answer": "SELECT DISTINCT beekeeper_ref FROM hive WHERE beekeeper_ref IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "beekeeper-sumhigh", "answer": "SELECT COALESCE(SUM(cost),0) FROM hive WHERE beekeeper_ref IS NOT NULL AND cost>=5;", "tokens": 25, "truncated": false}
+{"id": "weaver-match", "answer": "SELECT title,SUM(units) FROM rug WHERE owner_id=weaver.weaver_id GROUP BY weaver_id,title;", "tokens": 25, "truncated": false}
+{"id": "weaver-anti", "answer": "SELECT weaver_id FROM rug WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "weaver-filter", "answer": "SELECT entry_id FROM rug WHERE units>=5;", "tokens": 11, "truncated": false}
+{"id": "weaver-count", "answer": "SELECT COUNT(*) FROM rug WHERE owner_id IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "weaver-zero", "answer": "SELECT COALESCE(SUM(units),0) FROM rug WHERE rug.owner_id=weaver.weaver_id;", "tokens": 24, "truncated": false}
+{"id": "weaver-nonnull", "answer": "SELECT p.title,c.units FROM rug p JOIN weaver c ON p.owner_id=c.weaver_id WHERE c.weaver_id IS NOT NULL;", "tokens": 30, "truncated": false}
+{"id": "weaver-group", "answer": "SELECT AVG(units) FROM rug WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "weaver-distinct", "answer": "SELECT DISTINCT owner_id FROM rug WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "weaver-high", "answer": "SELECT title FROM weaver WHERE rug.owner_id=weaver.weaver_id AND units>=5;", "tokens": 21, "truncated": false}
+{"id": "weaver-many", "answer": "SELECT p.weaver_id FROM weaver p WHERE COUNT(c.entry_id)>=2;c.owner_id=p.weaver_id;", "tokens": 26, "truncated": false}
+{"id": "weaver-different", "answer": "SELECT DISTINCT owner_id FROM rug WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "weaver-sumhigh", "answer": "SELECT COALESCE(SUM(units) FROM rug WHERE owner_id=weaver.weaver_id AND units>=5),NULL FROM weaver;", "tokens": 30, "truncated": false}
+{"id": "potter-match", "answer": "SELECT p.label, b.amount FROM bowl p JOIN potter b ON p.parent_code=p.potter_no ON CONFLICT DO NOTHING;", "tokens": 29, "truncated": false}
+{"id": "potter-anti", "answer": "SELECT potter_no FROM bowl WHERE parent_code IS NULL;", "tokens": 13, "truncated": false}
+{"id": "potter-filter", "answer": "SELECT entry_id FROM bowl WHERE amount>=5;", "tokens": 11, "truncated": false}
+{"id": "potter-count", "answer": "SELECT COUNT(*) FROM bowl WHERE parent_code IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "potter-zero", "answer": "SELECT COALESCE(SUM(amount),0) FROM bowl WHERE parent_code=potter.no;", "tokens": 21, "truncated": false}
+{"id": "potter-nonnull", "answer": "SELECT p.label,c.amount FROM bowl c JOIN potter p ON c.parent_code=p.potter_no WHERE c.amount IS NOT NULL;", "tokens": 29, "truncated": false}
+{"id": "potter-group", "answer": "SELECT potter_no, AVG(amount) FROM bowl WHERE parent_code IS NOT NULL GROUP BY potter_no;", "tokens": 23, "truncated": false}
+{"id": "potter-distinct", "answer": "SELECT DISTINCT parent_code FROM bowl WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "potter-high", "answer": "SELECT p.label,c.entry_id FROM bowl c JOIN potter p ON c.parent_code=p.potter_no WHERE c.amount>=5;", "tokens": 29, "truncated": false}
+{"id": "potter-many", "answer": "SELECT potter_no FROM bowl WHERE parent_code IS NOT NULL AND COUNT(cotter_no)>=2;", "tokens": 23, "truncated": false}
+{"id": "potter-different", "answer": "SELECT DISTINCT parent_code FROM bowl WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "potter-sumhigh", "answer": "SELECT COALESCE(SUM(amount),0) FROM bowl WHERE parent_code=potter.no AND amount>=5;", "tokens": 25, "truncated": false}
+{"id": "caravan-match", "answer": "SELECT name FROM wagon WHERE caravan_key IS NOT NULL;", "tokens": 12, "truncated": false}
+{"id": "caravan-anti", "answer": "SELECT code FROM wagon WHERE caravan_key IS NULL;", "tokens": 11, "truncated": false}
+{"id": "caravan-filter", "answer": "SELECT entry_id FROM wagon WHERE rating>=5;", "tokens": 11, "truncated": false}
+{"id": "caravan-count", "answer": "SELECT COUNT(*) FROM wagon WHERE caravan_key IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "caravan-zero", "answer": "SELECT COALESCE(SUM(entry_id),0) FROM wagon WHERE caravan_key IS NOT NULL;", "tokens": 21, "truncated": false}
+{"id": "caravan-nonnull", "answer": "SELECT p.name, w.rating FROM wagon p JOIN caravan q ON q.code=p.caravan_key WHERE p.caravan_key IS NOT NULL;", "tokens": 29, "truncated": false}
+{"id": "caravan-group", "answer": "SELECT caravan_key, AVG(rating) FROM wagon WHERE caravan_key IS NOT NULL GROUP BY caravan_key;", "tokens": 22, "truncated": false}
+{"id": "caravan-distinct", "answer": "SELECT DISTINCT caravan_key FROM wagon WHERE caravan_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "caravan-high", "answer": "SELECT name FROM wagon WHERE caravan_key = caravan.code AND rating>=5;", "tokens": 16, "truncated": false}
+{"id": "caravan-many", "answer": "SELECT caravan.code FROM wagon WHERE caravan_key COUNT(*)>=2;", "tokens": 14, "truncated": false}
+{"id": "caravan-different", "answer": "SELECT DISTINCT caravan_key FROM wagon WHERE caravan_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "caravan-sumhigh", "answer": "SELECT COALESCE(SUM(rating),0) FROM wagon WHERE caravan_key>=5;", "tokens": 20, "truncated": false}
+{"id": "printshop-match", "answer": "SELECT title, fee FROM poster WHERE printshop_ref=printshop.id;", "tokens": 16, "truncated": false}
+{"id": "printshop-anti", "answer": "SELECT id FROM poster WHERE printshop_ref IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "printshop-filter", "answer": "SELECT entry_id FROM poster WHERE fee>=5;", "tokens": 11, "truncated": false}
+{"id": "printshop-count", "answer": "SELECT COUNT(*) FROM poster WHERE printshop_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "printshop-zero", "answer": "SELECT COALESCE(SUM(c.printshop_ref),0) FROM poster c WHERE c.printshop_ref IS NOT NULL;", "tokens": 26, "truncated": false}
+{"id": "printshop-nonnull", "answer": "SELECT p.title,c.fee FROM poster c JOIN printshop p ON c.printshop_ref=p.id WHERE p.id IS NOT NULL;", "tokens": 28, "truncated": false}
+{"id": "printshop-group", "answer": "SELECT printshop_ref, AVG(fee) FROM poster WHERE printshop_ref IS NOT NULL GROUP BY printshop_ref;", "tokens": 25, "truncated": false}
+{"id": "printshop-distinct", "answer": "SELECT DISTINCT printshop_ref FROM poster WHERE printshop_ref IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "printshop-high", "answer": "SELECT title FROM poster WHERE printshop_ref = printshop.id AND fee>=5;", "tokens": 18, "truncated": false}
+{"id": "printshop-many", "answer": "SELECT p.id FROM printshop p WHERE COUNT(c.entry_id)>=2;c.printshop_ref=p.id;", "tokens": 23, "truncated": false}
+{"id": "printshop-different", "answer": "SELECT DISTINCT printshop_ref FROM poster WHERE printshop_ref IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "printshop-sumhigh", "answer": "SELECT COALESCE(SUM(fee),0) FROM poster WHERE printshop_ref IS NOT NULL AND fee>=5;", "tokens": 26, "truncated": false}
+{"id": "florist-match", "answer": "SELECT florist.label, COALESCE(cost,0) FROM bouquet JOIN florist ON bouquet.owner_id=florist.floristid GROUP BY florist.label;", "tokens": 36, "truncated": false}
+{"id": "florist-anti", "answer": "SELECT florist_id FROM bouquet WHERE owner_id IS NULL;", "tokens": 13, "truncated": false}
+{"id": "florist-filter", "answer": "SELECT entry_id FROM bouquet WHERE cost>=5;", "tokens": 11, "truncated": false}
+{"id": "florist-count", "answer": "SELECT COUNT(*) FROM bouquet WHERE owner_id IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "florist-zero", "answer": "SELECT COALESCE(SUM(COUNT(*)),0) FROM bouquet WHERE florist_id=florist_id;", "tokens": 25, "truncated": false}
+{"id": "florist-nonnull", "answer": "SELECT p.label,c.cost FROM bouquet p JOIN florist c ON p.owner_id=c.florist_id WHERE c.florist_id IS NOT NULL;", "tokens": 32, "truncated": false}
+{"id": "florist-group", "answer": "SELECT COALESCE(mean,cost) FROM (SELECT AVG(cost) FROM bouquet WHERE owner_id=?);", "tokens": 23, "truncated": false}
+{"id": "florist-distinct", "answer": "SELECT DISTINCT owner_id FROM bouquet WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "florist-high", "answer": "SELECT p.label,c.entry_id FROM bouquet c JOIN florist p ON c.owner_id=p.florist_id WHERE c.cost>=5;", "tokens": 29, "truncated": false}
+{"id": "florist-many", "answer": "SELECT florist_id FROM bouquet WHERE COUNT(owner_id)>2;", "tokens": 14, "truncated": false}
+{"id": "florist-different", "answer": "SELECT DISTINCT owner_id FROM bouquet WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "florist-sumhigh", "answer": "SELECT COALESCE(SUM(cost),0) FROM bouquet WHERE cost>=5 AND owner_id IS NOT NULL;", "tokens": 24, "truncated": false}
+{"id": "sailor_team-match", "answer": "SELECT name, units FROM regatta WHERE parent_code=(SELECT sailor_team_no FROM sailor_team);", "tokens": 20, "truncated": false}
+{"id": "sailor_team-anti", "answer": "SELECT sailor_team_no FROM regatta WHERE parent_code IS NULL;", "tokens": 14, "truncated": false}
+{"id": "sailor_team-filter", "answer": "SELECT entry_id FROM regatta WHERE units>=5;", "tokens": 12, "truncated": false}
+{"id": "sailor_team-count", "answer": "SELECT COUNT(*) FROM regatta WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "sailor_team-zero", "answer": "SELECT COALESCE(SUM(units),0) FROM regatta WHERE parent_code=sailor_team.no;", "tokens": 23, "truncated": false}
+{"id": "sailor_team-nonnull", "answer": "SELECT p.name, c.units FROM regatta c JOIN sailor_team p ON c.parent_code=p.sailor_team_NO WHERE c.units IS NOT NULL;", "tokens": 32, "truncated": false}
+{"id": "sailor_team-group", "answer": "SELECT parent_code,SUM(units)/COUNT(*) FROM regatta WHERE parent_code IS NOT NULL GROUP BY parent_code;", "tokens": 24, "truncated": false}
+{"id": "sailor_team-distinct", "answer": "SELECT DISTINCT parent_code FROM regatta WHERE parent_code IS NOT NULL;", "tokens": 15, "truncated": false}
+{"id": "sailor_team-high", "answer": "SELECT name FROM sailor_team WHERE parent_code IS NOT NULL AND units >= 5;", "tokens": 18, "truncated": false}
+{"id": "sailor_team-many", "answer": "SELECT sailor_team_no FROM regatta WHERE units>=2;", "tokens": 13, "truncated": false}
+{"id": "sailor_team-different", "answer": "SELECT DISTINCT parent_code FROM regatta WHERE parent_code IS NOT NULL;", "tokens": 15, "truncated": false}
+{"id": "sailor_team-sumhigh", "answer": "SELECT COALESCE(SUM(units),0) FROM regatta WHERE parents=cue.sailor_team.no AND units>=5;", "tokens": 28, "truncated": false}
+{"id": "keeper-match", "answer": "SELECT title, amount FROM animal WHERE keeper_key=code;", "tokens": 13, "truncated": false}
+{"id": "keeper-anti", "answer": "SELECT code FROM animal WHERE keeper_key IS NULL;", "tokens": 11, "truncated": false}
+{"id": "keeper-filter", "answer": "SELECT entry_id FROM animal WHERE keeper_key >= 5;", "tokens": 13, "truncated": false}
+{"id": "keeper-count", "answer": "SELECT COUNT(*) FROM animal WHERE keeper_key IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "keeper-zero", "answer": "SELECT COALESCE(SUM(amount),0) FROM animal WHERE keeper_key IS NOT NULL;", "tokens": 20, "truncated": false}
+{"id": "keeper-nonnull", "answer": "SELECT p.title,a.amount FROM animal a JOIN keeper p ON a.keeper_key=p.code WHERE p.code IS NOT NULL;", "tokens": 26, "truncated": false}
+{"id": "keeper-group", "answer": "SELECT keeper_key, AVG(amount) FROM animal WHERE keeper_key IS NOT NULL GROUP BY keeper_key;", "tokens": 21, "truncated": false}
+{"id": "keeper-distinct", "answer": "SELECT DISTINCT keeper_key FROM animal WHERE keeper_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "keeper-high", "answer": "SELECT title FROM animal WHERE keeper_key=code AND amount>=5;", "tokens": 15, "truncated": false}
+{"id": "keeper-many", "answer": "SELECT keeper_key FROM animal WHERE keeper_key COUNT(*)>=2;", "tokens": 14, "truncated": false}
+{"id": "keeper-different", "answer": "SELECT DISTINCT keeper_key FROM animal WHERE keeper_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "keeper-sumhigh", "answer": "SELECT COALESCE(SUM(amount),0) FROM animal WHERE keeper_key IS NOT NULL AND amount>=5;", "tokens": 24, "truncated": false}
+{"id": "copper-match", "answer": "SELECT copper.label, coin.rating FROM coin WHERE copper.id=coin.copper_ref;", "tokens": 18, "truncated": false}
+{"id": "copper-anti", "answer": "SELECT id FROM copper WHERE copper_ref IS NOT NULL;", "tokens": 12, "truncated": false}
+{"id": "copper-filter", "answer": "SELECT entry_id FROM coin WHERE copper_ref>=5;", "tokens": 12, "truncated": false}
+{"id": "copper-count", "answer": "SELECT COUNT(*) FROM coin WHERE copper_ref IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "copper-zero", "answer": "SELECT COALESCE(SUM(copper_ref),0) FROM coin WHERE copper.id IS NOT NULL;", "tokens": 22, "truncated": false}
+{"id": "copper-nonnull", "answer": "SELECT p.label,c.coin_rating FROM coin p JOIN copper c ON c.id=p.copper_ref WHERE c.id IS NOT NULL;", "tokens": 28, "truncated": false}
+{"id": "copper-group", "answer": "SELECT copper.label, AVG(rating) FROM coin WHERE copper.id=copper.ref GROUP BY copper.id,copper.label;", "tokens": 25, "truncated": false}
+{"id": "copper-distinct", "answer": "SELECT DISTINCT copper_ref FROM coin WHERE copper_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "copper-high", "answer": "SELECT c.label,c.entry_id FROM coin c WHERE c.copper_ref=c.u.id AND c.rating>=5;", "tokens": 25, "truncated": false}
+{"id": "copper-many", "answer": "SELECT p.copper FROM copper p WHERE COUNT(c.copper_ref)>=2;c;", "tokens": 19, "truncated": false}
+{"id": "copper-different", "answer": "SELECT DISTINCT copper_ref FROM coin WHERE copper_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "copper-sumhigh", "answer": "SELECT COALESCE(SUM(rating),0) FROM coin WHERE copper_ref>=5;", "tokens": 20, "truncated": false}
+{"id": "architect-match", "answer": "SELECT name, fee FROM plan WHERE owner_id=architect.id;", "tokens": 15, "truncated": false}
+{"id": "architect-anti", "answer": "SELECT architect.architect_id FROM plan WHERE owner_id IS NOT NULL;", "tokens": 15, "truncated": false}
+{"id": "architect-filter", "answer": "SELECT entry_id FROM plan WHERE fee>=5;", "tokens": 11, "truncated": false}
+{"id": "architect-count", "answer": "SELECT COUNT(*) FROM plan WHERE fee IS NOT NULL;", "tokens": 12, "truncated": false}
+{"id": "architect-zero", "answer": "SELECT COALESCE(SUM(COUNT(*)),0) FROM plan WHERE owner_id=architect.id GROUP BY architect.id;", "tokens": 27, "truncated": false}
+{"id": "architect-nonnull", "answer": "SELECT p.name,c.fee FROM plan c JOIN architect p ON c.owner_id=p.architect_id WHERE c.fee IS NOT NULL;", "tokens": 29, "truncated": false}
+{"id": "architect-group", "answer": "SELECT owner_id, AVG(fee) FROM plan WHERE owner_id IS NOT NULL GROUP BY owner_id;", "tokens": 22, "truncated": false}
+{"id": "architect-distinct", "answer": "SELECT DISTINCT owner_id FROM plan WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "architect-high", "answer": "SELECT name FROM architect WHERE owner_id=(SELECT architect_id FROM plan WHERE fee>=5);", "tokens": 19, "truncated": false}
+{"id": "architect-many", "answer": "SELECT architect_id FROM plan WHERE COUNT(owner_id)>=2;", "tokens": 14, "truncated": false}
+{"id": "architect-different", "answer": "SELECT DISTINCT owner_id FROM plan WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "architect-sumhigh", "answer": "SELECT COALESCE(SUM(fee),0) FROM plan WHERE fee>=5;", "tokens": 19, "truncated": false}
+{"id": "theatre-match", "answer": "SELECT title,COST FROM play WHERE parent_code=(SELECT theatre_no FROM theatre WHERE theatre_no=play.parent_code);", "tokens": 24, "truncated": false}
+{"id": "theatre-anti", "answer": "SELECT theatre.theatre_no FROM play WHERE parent_code IS NULL;", "tokens": 14, "truncated": false}
+{"id": "theatre-filter", "answer": "SELECT entry_id FROM play WHERE cost>=5;", "tokens": 11, "truncated": false}
+{"id": "theatre-count", "answer": "SELECT COUNT(*) FROM play WHERE cost IS NOT NULL;", "tokens": 12, "truncated": false}
+{"id": "theatre-zero", "answer": "SELECT COALESCE(SUM(entry_id),0) FROM play WHERE parent_code=(SELECT theatre_no FROM theatre);", "tokens": 24, "truncated": false}
+{"id": "theatre-nonnull", "answer": "SELECT p.title,c.cost FROM play p JOIN theatre c ON c.theatre_no=p.parent_code WHERE c.theatre_no IS NOT NULL;", "tokens": 29, "truncated": false}
+{"id": "theatre-group", "answer": "SELECT AVG(cost) FROM play WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "theatre-distinct", "answer": "SELECT DISTINCT parent_code FROM play WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "theatre-high", "answer": "SELECT t.title,p.entry_id FROM play c JOIN theatre t ON c.parent_code=t.theatre_no WHERE c.cost>=5;", "tokens": 27, "truncated": false}
+{"id": "theatre-many", "answer": "SELECT theatre.theatre_no FROM play WHERE parent_code=(SELECT COUNT(*) FROM play);", "tokens": 18, "truncated": false}
+{"id": "theatre-different", "answer": "SELECT DISTINCT parent_code FROM play WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "theatre-sumhigh", "answer": "SELECT COALESCE(SUM(cost),0) FROM play WHERE cost>=5;", "tokens": 18, "truncated": false}
+{"id": "farmer_market-match", "answer": "SELECT p.label, s.units FROM stall p JOIN farmer_market s ON p.farmer_market_KEY=s.code ON S.code=p.farmer_marketKEY;", "tokens": 33, "truncated": false}
+{"id": "farmer_market-anti", "answer": "SELECT code FROM stall WHERE farmer_market_key IS NULL;", "tokens": 12, "truncated": false}
+{"id": "farmer_market-filter", "answer": "SELECT entry_id FROM stall WHERE units>=5;", "tokens": 11, "truncated": false}
+{"id": "farmer_market-count", "answer": "SELECT COUNT(*) FROM stall WHERE farmer_market_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "farmer_market-zero", "answer": "SELECT COALESCE(SUM(units),0) FROM stall WHERE farmer_market_key IS NOT NULL;", "tokens": 21, "truncated": false}
+{"id": "farmer_market-nonnull", "answer": "SELECT p.label,s.stall.units FROM stall p JOIN farmer_market s ON p.farmer_market_KEY=s.code WHERE s.code IS NOT NULL;", "tokens": 31, "truncated": false}
+{"id": "farmer_market-group", "answer": "SELECT key, AVG(units) FROM stall WHERE farmer_market_key IS NOT NULL GROUP BY key;", "tokens": 20, "truncated": false}
+{"id": "farmer_market-distinct", "answer": "SELECT DISTINCT farmer_market_key FROM stall WHERE farmer_market_key IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "farmer_market-high", "answer": "SELECT label FROM stall WHERE farmer_market_key IS NOT NULL AND units>=5;", "tokens": 17, "truncated": false}
+{"id": "farmer_market-many", "answer": "SELECT farmer_market.code FROM stall WHERE farmer_market.key IN (SELECT MAX(farmer_market_key) FROM stall);", "tokens": 24, "truncated": false}
+{"id": "farmer_market-different", "answer": "SELECT DISTINCT farmer_market_key FROM stall WHERE farmer_market_key IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "farmer_market-sumhigh", "answer": "SELECT COALESCE(SUM(units),0) FROM stall WHERE farmer_market_key>=5;", "tokens": 20, "truncated": false}
+{"id": "vessel-match", "answer": "SELECT name, amount FROM cruise WHERE vessel_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "vessel-anti", "answer": "SELECT id FROM vessel WHERE vessel_ref IS NULL;", "tokens": 11, "truncated": false}
+{"id": "vessel-filter", "answer": "SELECT entry_id FROM cruise WHERE amount>=5;", "tokens": 11, "truncated": false}
+{"id": "vessel-count", "answer": "SELECT COUNT(*) FROM cruise WHERE vessel_ref IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "vessel-zero", "answer": "SELECT COALESCE(SUM(cruise.vessel_ref),0) FROM cruise;", "tokens": 18, "truncated": false}
+{"id": "vessel-nonnull", "answer": "SELECT p.name,c.amount FROM cruise p JOIN vessel c ON p.vessel_ref=c.id WHERE c.id IS NOT NULL;", "tokens": 26, "truncated": false}
+{"id": "vessel-group", "answer": "SELECT AVG(amount) FROM cruise WHERE vessel_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "vessel-distinct", "answer": "SELECT DISTINCT vessel_ref FROM cruise WHERE vessel_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "vessel-high", "answer": "SELECT name,cruise.entry_id FROM cruise WHERE vessel_ref=vessel.id AND amount>=5;", "tokens": 20, "truncated": false}
+{"id": "vessel-many", "answer": "SELECT DISTINCT vessel.id FROM cruise WHERE vessel_ref IS NOT NULL AND COUNT(cruise.vessel_ref)>1;", "tokens": 23, "truncated": false}
+{"id": "vessel-different", "answer": "SELECT DISTINCT vessel_ref FROM cruise WHERE vessel_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "vessel-sumhigh", "answer": "SELECT COALESCE(SUM(amount),0) FROM cruise WHERE vessel_ref IS NOT NULL AND amount>=5;", "tokens": 24, "truncated": false}
+{"id": "mountain-match", "answer": "SELECT p.title,c.rating FROM cabin p JOIN mountain q ON q.mountain_id=p.owner_id WHERE p.id<>q.id;", "tokens": 28, "truncated": false}
+{"id": "mountain-anti", "answer": "SELECT mountain.mountain_id FROM cabin WHERE owner_id IS NOT NULL;", "tokens": 15, "truncated": false}
+{"id": "mountain-filter", "answer": "SELECT entry_id FROM cabin WHERE rating>=5;", "tokens": 11, "truncated": false}
+{"id": "mountain-count", "answer": "SELECT COUNT(*) FROM cabin WHERE owner_id IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "mountain-zero", "answer": "SELECT COALESCE(SUM(cabin.entry_id),0) FROM cabin WHERE mountain.id IS NOT NULL;", "tokens": 23, "truncated": false}
+{"id": "mountain-nonnull", "answer": "SELECT p.title,c.britain FROM mountain p JOIN cabin c ON c.owner_id=p.mountain_id WHERE c.rating IS NOT NULL;", "tokens": 29, "truncated": false}
+{"id": "mountain-group", "answer": "SELECT group_by(cabin.owner_id) AVG(rating) FROM cabin WHERE owner_id IS NOT NULL;", "tokens": 22, "truncated": false}
+{"id": "mountain-distinct", "answer": "SELECT DISTINCT owner_id FROM cabin WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "mountain-high", "answer": "SELECT p.title,c.bench_entry_id FROM cabin p JOIN mountain q ON q.mountain_id=p.owner_id WHERE p.rating>=5;", "tokens": 29, "truncated": false}
+{"id": "mountain-many", "answer": "SELECT mountain.mountain_id FROM cabin WHERE owner_id=(SELECT COUNT(*) FROM cabin);", "tokens": 18, "truncated": false}
+{"id": "mountain-different", "answer": "SELECT DISTINCT owner_id FROM cabin WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "mountain-sumhigh", "answer": "SELECT COALESCE(SUM(CABIN.rating) WHERE CABIN.owner_id=MOUNTAIN.mountain_id AND CABIN.rating>=5),NULL FROM cabin JOIN mountain ON CABIN.owner_id=mountain.mountain_id WHERE CABIN.rating>=6;", "tokens": 53, "truncated": false}
+{"id": "bus-match", "answer": "SELECT p.label,c.fee FROM ticket p JOIN bus c ON c.bus_no=p.parent_code WHERE p.parent_code IS NOT NULL;", "tokens": 28, "truncated": false}
+{"id": "bus-anti", "answer": "SELECT bus_no FROM ticket WHERE parent_code IS NULL;", "tokens": 12, "truncated": false}
+{"id": "bus-filter", "answer": "SELECT entry_id FROM ticket WHERE fee>=5;", "tokens": 11, "truncated": false}
+{"id": "bus-count", "answer": "SELECT COUNT(*) FROM ticket WHERE fee IS NOT NULL;", "tokens": 12, "truncated": false}
+{"id": "bus-zero", "answer": "SELECT COALESCE(SUM(c.ticket_id),0) FROM ticket c WHERE c.parent_code=b.bus_no;", "tokens": 24, "truncated": false}
+{"id": "bus-nonnull", "answer": "SELECT p.label,c.fee FROM ticket c JOIN bus p ON c.parent_code=p.bus_no WHERE c.fee IS NOT NULL;", "tokens": 28, "truncated": false}
+{"id": "bus-group", "answer": "SELECT parent_code, AVG(fee) FROM ticket WHERE parent_code IS NOT NULL GROUP BY parent_code;", "tokens": 22, "truncated": false}
+{"id": "bus-distinct", "answer": "SELECT DISTINCT parent_code FROM ticket WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "bus-high", "answer": "SELECT p.label,c.entry_id FROM ticket c JOIN bus p ON c.parent_code=p.bus_no WHERE c.fee>=5;", "tokens": 27, "truncated": false}
+{"id": "bus-many", "answer": "SELECT bus_no FROM ticket WHERE parent_code IS NOT NULL AND COUNT(*)>=2;", "tokens": 18, "truncated": false}
+{"id": "bus-different", "answer": "SELECT DISTINCT parent_code FROM ticket WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "bus-sumhigh", "answer": "SELECT COALESCE(SUM(fee),0) FROM ticket WHERE parent_code=(SELECT bus_no FROM bus);", "tokens": 24, "truncated": false}
+{"id": "doctor-match", "answer": "SELECT name,COST FROM remedy WHERE doctor_key=code;", "tokens": 13, "truncated": false}
+{"id": "doctor-anti", "answer": "SELECT code FROM remedy WHERE doctor_key IS NULL;", "tokens": 11, "truncated": false}
+{"id": "doctor-filter", "answer": "SELECT entry_id FROM remedy WHERE cost>=5;", "tokens": 11, "truncated": false}
+{"id": "doctor-count", "answer": "SELECT COUNT(*) FROM remedy WHERE doctor_key IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "doctor-zero", "answer": "SELECT COALESCE(SUM(cost),0) FROM remedy WHERE doctor_key IS NOT NULL;", "tokens": 20, "truncated": false}
+{"id": "doctor-nonnull", "answer": "SELECT p.name,c.cost FROM remedy p JOIN doctor c ON p.doctor_key=c.code WHERE c.id IS NOT NULL;", "tokens": 26, "truncated": false}
+{"id": "doctor-group", "answer": "SELECT doctor_key,SUM(cost)/COUNT(*) FROM remedy WHERE doctor_key IS NOT NULL GROUP BY doctor_key;", "tokens": 23, "truncated": false}
+{"id": "doctor-distinct", "answer": "SELECT DISTINCT doctor_key FROM remedy WHERE doctor_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "doctor-high", "answer": "SELECT name FROM doctor WHERE cost>=5 AND remedy.doctor_key=doctor.code;", "tokens": 18, "truncated": false}
+{"id": "doctor-many", "answer": "SELECT COALESCE(SUM(CASE WHEN count>1 THEN 1 ELSE 0 END),0) FROM remedy WHERE doctor_key IS NOT NULL;", "tokens": 32, "truncated": false}
+{"id": "doctor-different", "answer": "SELECT DISTINCT doctor_key FROM remedy WHERE doctor_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "doctor-sumhigh", "answer": "SELECT COALESCE(SUM(cost),0) FROM remedy WHERE doctor_key>=5;", "tokens": 19, "truncated": false}
+{"id": "watchmaker-match", "answer": "SELECT title, units FROM watch WHERE watchmaker_ref = watch.id;", "tokens": 15, "truncated": false}
+{"id": "watchmaker-anti", "answer": "SELECT id FROM watch WHERE watchmaker_ref IS NULL;", "tokens": 12, "truncated": false}
+{"id": "watchmaker-filter", "answer": "SELECT entry_id FROM watch WHERE units>=5;", "tokens": 11, "truncated": false}
+{"id": "watchmaker-count", "answer": "SELECT COUNT(*) FROM watch WHERE watchmaker_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "watchmaker-zero", "answer": "SELECT COALESCE(SUM(units),0) FROM watch WHERE watch.watchmaker_ref IS NOT NULL;", "tokens": 22, "truncated": false}
+{"id": "watchmaker-nonnull", "answer": "SELECT p.title,c.units FROM watch p JOIN watch c ON c.watchmaker_ref=p.id WHERE c.units IS NOT NULL;", "tokens": 26, "truncated": false}
+{"id": "watchmaker-group", "answer": "SELECT key, AVG(units) FROM watch WHERE watch.watchmaker_ref IS NOT NULL GROUP BY key;", "tokens": 21, "truncated": false}
+{"id": "watchmaker-distinct", "answer": "SELECT DISTINCT watchmaker_ref FROM watch WHERE watchmaker_ref IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "watchmaker-high", "answer": "SELECT title, entry_id FROM watch WHERE watchmaker_ref = id AND units >= 5;", "tokens": 20, "truncated": false}
+{"id": "watchmaker-many", "answer": "SELECT p.title FROM watchmaker p WHERE COUNT(c.watchmaker_ref)>=2;c.watchmaker_ref;", "tokens": 22, "truncated": false}
+{"id": "watchmaker-different", "answer": "SELECT DISTINCT watchmaker_ref FROM watch WHERE watchmaker_ref IS NOT NULL;", "tokens": 16, "truncated": false}
+{"id": "watchmaker-sumhigh", "answer": "SELECT COALESCE(SUM(units),0) FROM watch WHERE watchmaker_ref IS NOT NULL AND units>=5;", "tokens": 25, "truncated": false}
+{"id": "rider-match", "answer": "SELECT rider.label, COUNT(c.entry_id) AS count FROM rider c JOIN mount p ON c.rider_id=p.owner_id GROUP BY c.rider_id,c.label;", "tokens": 35, "truncated": false}
+{"id": "rider-anti", "answer": "SELECT rider_id FROM mount WHERE owner_id IS NULL;", "tokens": 12, "truncated": false}
+{"id": "rider-filter", "answer": "SELECT entry_id FROM mount WHERE amount>=5;", "tokens": 11, "truncated": false}
+{"id": "rider-count", "answer": "SELECT COUNT(*) FROM mount WHERE owner_id IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "rider-zero", "answer": "SELECT COUNT(*) FROM mount WHERE owner_id=RIDER_ID;", "tokens": 13, "truncated": false}
+{"id": "rider-nonnull", "answer": "SELECT p.label,c.amount FROM mount c JOIN rider p ON c.owner_id=p.rider_id WHERE c.amount IS NOT NULL;", "tokens": 27, "truncated": false}
+{"id": "rider-group", "answer": "SELECT owner_id, AVG(amount) FROM mount WHERE owner_id IS NOT NULL GROUP BY owner_id;", "tokens": 21, "truncated": false}
+{"id": "rider-distinct", "answer": "SELECT DISTINCT owner_id FROM mount WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "rider-high", "answer": "SELECT p.label,c.entry_id FROM mount c JOIN rider p ON c.owner_id=p.rider_id WHERE c.amount>=5;", "tokens": 27, "truncated": false}
+{"id": "rider-many", "answer": "SELECT rider_id FROM mount WHERE COUNT(owner_id)>=2;", "tokens": 14, "truncated": false}
+{"id": "rider-different", "answer": "SELECT DISTINCT owner_id FROM mount WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "rider-sumhigh", "answer": "SELECT COALESCE(SUM(amount),0) FROM mount WHERE owner_id IS NOT NULL AND owner_id IN (SELECT rider_id FROM rider);", "tokens": 30, "truncated": false}
+{"id": "geologist-match", "answer": "SELECT name,RATING FROM mineral WHERE parent_code=geologist.geologist_no;", "tokens": 17, "truncated": false}
+{"id": "geologist-anti", "answer": "SELECT geologist_geologist_no FROM mineral WHERE parent_code IS NULL;", "tokens": 15, "truncated": false}
+{"id": "geologist-filter", "answer": "SELECT entry_id FROM mineral WHERE rating>=5;", "tokens": 11, "truncated": false}
+{"id": "geologist-count", "answer": "SELECT COUNT(*) FROM mineral WHERE parent_code IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "geologist-zero", "answer": "SELECT COALESCE(SUM(entry_id),0) FROM mineral WHERE parent_code=geologist.geologist_no;", "tokens": 24, "truncated": false}
+{"id": "geologist-nonnull", "answer": "SELECT p.name,c.rating FROM mineral c JOIN geologist p ON c.parent_code=p.geologist_no WHERE c.rating IS NOT NULL;", "tokens": 28, "truncated": false}
+{"id": "geologist-group", "answer": "SELECT parent_code, AVG(rating) FROM mineral WHERE parent_code IS NOT NULL GROUP BY parent_code;", "tokens": 22, "truncated": false}
+{"id": "geologist-distinct", "answer": "SELECT DISTINCT parent_code FROM mineral WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "geologist-high", "answer": "SELECT name FROM geologist c WHERE mineral.c.parent_code=c.geologist_no AND mineral.rating>=5;", "tokens": 22, "truncated": false}
+{"id": "geologist-many", "answer": "SELECT geologist_no FROM mineral WHERE COUNT(parent_code)>=2;", "tokens": 15, "truncated": false}
+{"id": "geologist-different", "answer": "SELECT DISTINCT parent_code FROM mineral WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "geologist-sumhigh", "answer": "SELECT COALESCE(SUM(rating),0) FROM mineral WHERE rating>=5;", "tokens": 19, "truncated": false}
+{"id": "tailor-match", "answer": "SELECT COALESCE(title, 'Unknown') FROM coat WHERE tailor_key=(code);", "tokens": 18, "truncated": false}
+{"id": "tailor-anti", "answer": "SELECT code FROM coat WHERE tailor_key IS NULL;", "tokens": 11, "truncated": false}
+{"id": "tailor-filter", "answer": "SELECT entry_id FROM coat WHERE fee>=5;", "tokens": 11, "truncated": false}
+{"id": "tailor-count", "answer": "SELECT COUNT(*) FROM coat WHERE fee IS NOT NULL;", "tokens": 12, "truncated": false}
+{"id": "tailor-zero", "answer": "SELECT COALESCE(SUM(entry_id),0) FROM coat WHERE tailor_key IS NOT NULL;", "tokens": 21, "truncated": false}
+{"id": "tailor-nonnull", "answer": "SELECT COALESCE(fee,0) FROM coat WHERE tailor_key IS NOT NULL AND coat.tailor_key IS NOT NULL;", "tokens": 27, "truncated": false}
+{"id": "tailor-group", "answer": "SELECT COALESCE(mean,0) FROM (SELECT COALESCE(avg,0) FROM AVG(fee,tailor_key) WHERE tailor_key IS NOT NULL);", "tokens": 35, "truncated": false}
+{"id": "tailor-distinct", "answer": "SELECT DISTINCT tailor_key FROM coat WHERE tailor_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "tailor-high", "answer": "SELECT title FROM coat WHERE tailor_key = COALESCE(tailor.code, NULL) AND fee >= 5;", "tokens": 25, "truncated": false}
+{"id": "tailor-many", "answer": "SELECT COALESCE(SUM(CASE WHEN count>1 THEN 1 ELSE 0 END),0) FROM coat WHERE tailor_key IS NOT NULL;", "tokens": 32, "truncated": false}
+{"id": "tailor-different", "answer": "SELECT DISTINCT tailor_key FROM coat WHERE tailor_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "tailor-sumhigh", "answer": "SELECT COALESCE(SUM(fee),0) FROM coat WHERE tailor_key IS NOT NULL AND fee>=5;", "tokens": 25, "truncated": false}
+{"id": "laboratory-match", "answer": "SELECT p.label, c.cost FROM specimen c JOIN laboratory p ON c.laboratory_ref=p.id WHERE p.id IS NOT NULL;", "tokens": 28, "truncated": false}
+{"id": "laboratory-anti", "answer": "SELECT id FROM specimen WHERE laboratory_ref IS NULL;", "tokens": 11, "truncated": false}
+{"id": "laboratory-filter", "answer": "SELECT entry_id FROM specimen WHERE cost>=5;", "tokens": 11, "truncated": false}
+{"id": "laboratory-count", "answer": "SELECT COUNT(*) FROM specimen WHERE laboratory_ref IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "laboratory-zero", "answer": "SELECT COALESCE(SUM(cost),0) FROM specimen WHERE laboratory_ref IS NOT NULL;", "tokens": 21, "truncated": false}
+{"id": "laboratory-nonnull", "answer": "SELECT p.label,c.cost FROM specimen p JOIN laboratory c ON c.id=p.laboratory_ref WHERE c.id IS NOT NULL;", "tokens": 27, "truncated": false}
+{"id": "laboratory-group", "answer": "SELECT COALESCE(mean,0) FROM (SELECT AVG(cost) FROM specimen WHERE laboratory_ref=);", "tokens": 22, "truncated": false}
+{"id": "laboratory-distinct", "answer": "SELECT DISTINCT laboratory_ref FROM specimen WHERE laboratory_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "laboratory-high", "answer": "SELECT p.label,s.cost FROM specimen p JOIN laboratory c ON p.laboratory_ref=c.id WHERE c.cost>=5;", "tokens": 27, "truncated": false}
+{"id": "laboratory-many", "answer": "SELECT p.label FROM laboratory p WHERE COUNT(c.laboratory_ref)>=2;c.laboratory_ref=p.id;", "tokens": 25, "truncated": false}
+{"id": "laboratory-different", "answer": "SELECT DISTINCT laboratory_ref FROM specimen WHERE laboratory_ref IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "laboratory-sumhigh", "answer": "SELECT COALESCE(SUM(cost),0) FROM specimen WHERE laboratory_ref>=5;", "tokens": 19, "truncated": false}
+{"id": "dairy-match", "answer": "SELECT dairy.name, COUNT(c.entry_id) * units FROM dairy JOIN cheese ON cheese.owner_id=dairy.dairy_id GROUP BY dairy.id;", "tokens": 30, "truncated": false}
+{"id": "dairy-anti", "answer": "SELECT dairy.dairy_id FROM cheese WHERE owner_id IS NULL;", "tokens": 14, "truncated": false}
+{"id": "dairy-filter", "answer": "SELECT entry_id FROM cheese WHERE units>=5;", "tokens": 11, "truncated": false}
+{"id": "dairy-count", "answer": "SELECT COUNT(*) FROM cheese WHERE owner_id IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "dairy-zero", "answer": "SELECT COALESCE(SUM(units),0) FROM cheese WHERE dairy.id IS NOT NULL;", "tokens": 20, "truncated": false}
+{"id": "dairy-nonnull", "answer": "SELECT p.name,c.units FROM cheese p JOIN dairy c ON c.dairy_id=p.owner_id WHERE c.units IS NOT NULL;", "tokens": 27, "truncated": false}
+{"id": "dairy-group", "answer": "SELECT GROUP_CONCAT(CAST(units AS REAL)) FROM cheese WHERE owner_id IS NOT NULL;", "tokens": 20, "truncated": false}
+{"id": "dairy-distinct", "answer": "SELECT DISTINCT owner_id FROM cheese WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "dairy-high", "answer": "SELECT name FROM dairy c WHERE EXISTS (SELECT 1 FROM cheese e WHERE e.owner_id=c.dairy_id AND e.units>=5);", "tokens": 29, "truncated": false}
+{"id": "dairy-many", "answer": "SELECT dairy.dairy_id FROM cheese WHERE owner_id=dairy.id AND COUNT(c.chese_id)>2;", "tokens": 23, "truncated": false}
+{"id": "dairy-different", "answer": "SELECT DISTINCT owner_id FROM cheese WHERE owner_id IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "dairy-sumhigh", "answer": "SELECT COALESCE(SUM(units),0) FROM cheese WHERE owner_id IS NOT NULL AND units>=5;", "tokens": 24, "truncated": false}
+{"id": "ranch-match", "answer": "SELECT title, amount FROM calf WHERE parent_code=ranch.no;", "tokens": 14, "truncated": false}
+{"id": "ranch-anti", "answer": "SELECT ranch.ranch_no FROM calf WHERE parent_code IS NULL;", "tokens": 14, "truncated": false}
+{"id": "ranch-filter", "answer": "SELECT entry_id FROM calf WHERE amount>=5;", "tokens": 11, "truncated": false}
+{"id": "ranch-count", "answer": "SELECT COUNT(*) FROM calf WHERE parent_code IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "ranch-zero", "answer": "SELECT COALESCE(SUM(amount),0) FROM calf WHERE parent_code=ranch.no;", "tokens": 20, "truncated": false}
+{"id": "ranch-nonnull", "answer": "SELECT p.title,c.amount FROM calf p JOIN ranch c ON c.ranch_no=p.parent_code WHERE c.amount IS NOT NULL;", "tokens": 27, "truncated": false}
+{"id": "ranch-group", "answer": "SELECT parent_code, AVG(amount) FROM calf WHERE parent_code IS NOT NULL GROUP BY parent_code;", "tokens": 21, "truncated": false}
+{"id": "ranch-distinct", "answer": "SELECT DISTINCT parent_code FROM calf WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "ranch-high", "answer": "SELECT r.title,c.entry_id FROM calf c JOIN ranch r ON c.parent_code=r.ranch_no WHERE c.amount>=5;", "tokens": 27, "truncated": false}
+{"id": "ranch-many", "answer": "SELECT ranch_no FROM calf WHERE parent_code IS NOT NULL AND COUNT(calf)>=2;", "tokens": 20, "truncated": false}
+{"id": "ranch-different", "answer": "SELECT DISTINCT parent_code FROM calf WHERE parent_code IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "ranch-sumhigh", "answer": "SELECT COALESCE(SUM(amount),0) FROM calf WHERE parent_code=ranch.no AND amount>=5;", "tokens": 24, "truncated": false}
+{"id": "shop-match", "answer": "SELECT p.label, s.rating FROM sale s JOIN shop p ON s.shop_key=p.code WHERE p.code IS NOT NULL;", "tokens": 26, "truncated": false}
+{"id": "shop-anti", "answer": "SELECT CODE FROM shop WHERE shop_key IS NULL;", "tokens": 11, "truncated": false}
+{"id": "shop-filter", "answer": "SELECT entry_id FROM sale WHERE rating>=5;", "tokens": 11, "truncated": false}
+{"id": "shop-count", "answer": "SELECT COUNT(*) FROM sale WHERE shop_key IS NOT NULL;", "tokens": 13, "truncated": false}
+{"id": "shop-zero", "answer": "SELECT COALESCE(SUM(c.shop_key),0) FROM sale c WHERE c.shop_key IS NOT NULL;", "tokens": 24, "truncated": false}
+{"id": "shop-nonnull", "answer": "SELECT p.label,s.rating FROM sale p JOIN shop c ON p.shop_key=c.code WHERE c IS NOT NULL;", "tokens": 25, "truncated": false}
+{"id": "shop-group", "answer": "SELECT shop_key, AVG(rating) FROM sale WHERE shop_key IS NOT NULL GROUP BY shop_key;", "tokens": 22, "truncated": false}
+{"id": "shop-distinct", "answer": "SELECT DISTINCT shop_key FROM sale WHERE shop_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "shop-high", "answer": "SELECT label, entry_id FROM sale WHERE shop_key=cod AND rating>=5;", "tokens": 18, "truncated": false}
+{"id": "shop-many", "answer": "SELECT COALESCE(shop.code,0) FROM sale WHERE shop_key IN (SELECT shop_key FROM sale GROUP BY shop_key HAVING COUNT(*)>=2);", "tokens": 34, "truncated": false}
+{"id": "shop-different", "answer": "SELECT DISTINCT shop_key FROM sale WHERE shop_key IS NOT NULL;", "tokens": 14, "truncated": false}
+{"id": "shop-sumhigh", "answer": "SELECT COALESCE(SUM(rating),0) FROM sale WHERE shop_key>=5;", "tokens": 20, "truncated": false}

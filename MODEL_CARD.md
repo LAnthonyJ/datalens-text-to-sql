@@ -12,6 +12,7 @@ I ranked 11,707 conversations, selected 2,000 training examples and 500 validati
 | [Matched length study](evaluation/extension/README.md) | 480 business and 1,034 Spider questions with two output caps and both checkpoints, batch size 16 |
 | [Changed JOIN answers](evaluation/extension/JOIN.md) | All 13 losses and four gains on the original business test |
 | [Targeted adaptation](evaluation/extension/CONTROL.md) | Single-table costs of a highly specialized adapter on repeated templates |
+| [Mixed training and transfer](evaluation/extension/MIXED.md) | Six schedules across three seeds on 288 new synthetic questions, with a separate single-seed check on 1,610 older questions |
 
 ## Use and limitations
 
@@ -28,6 +29,8 @@ python -m pip install -r requirements-replay.txt
 python evaluation/extension/check.py
 python evaluation/extension/paired.py
 python evaluation/extension/check_join.py
+python evaluation/extension/review_mix.py
+python evaluation/extension/check_regression.py
 python evaluation/extension/replay_examples.py
 python -m unittest discover -s tests -p "test_study*.py"
 ```

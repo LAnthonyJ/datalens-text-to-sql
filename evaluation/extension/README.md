@@ -2,7 +2,7 @@
 
 On 480 business questions, relaxing the cap to 512 tokens let raw Qwen solve **6 more** questions. The final model scored **85** at both caps. The two models still differed by 47 correct answers at 512 tokens. Shorter replies account for part of the observed gap. The original two training stages remain bundled in this comparison.
 
-[Inspect the 17 changed JOIN outcomes](JOIN.md) · [Check the targeted training experiment](CONTROL.md) · [Replay the mill example](example.py)
+[Inspect the 17 changed JOIN outcomes](JOIN.md) · [Check the targeted training experiment](CONTROL.md) · [Compare six training schedules and check transfer](MIXED.md) · [Replay the mill example](example.py)
 
 ## Matched batches
 

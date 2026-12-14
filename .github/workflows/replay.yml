@@ -32,6 +32,8 @@ jobs:
           python evaluation/extension/check.py
           python evaluation/extension/paired.py
           python evaluation/extension/check_join.py
+          python evaluation/extension/review_mix.py
+          python evaluation/extension/check_regression.py
           python evaluation/extension/example.py
           python -m unittest discover -s tests -p "test_study*.py"
       - run: git diff --exit-code
